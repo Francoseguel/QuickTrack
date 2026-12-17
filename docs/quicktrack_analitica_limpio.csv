@@ -1,0 +1,103 @@
+﻿fecha_envio,estado,medio_pago,total,orden_id,zona,origen,destino,distancia_km,tipo_cliente,es_entregado,es_cancelado,ingreso_entregado,ingreso_perdido
+2022-10-18,Cancelado,Transferencia,134152.77,orden_1,Centro,N/A,N/A,1924.79,Regular,0,1,0.0,134152.77
+2024-06-05,Entregado,Tarjeta,165509.2,orden_2,Poniente,N/A,N/A,1231.64,Regular,1,0,165509.2,0.0
+2022-03-16,Entregado,Efectivo,111841.49,orden_3,Centro,N/A,N/A,1628.26,Regular,1,0,111841.49,0.0
+2024-05-05,En preparación,Tarjeta,106763.04,orden_13,Poniente,N/A,N/A,1385.76,Regular,0,0,0.0,0.0
+2024-02-27,Entregado,Transferencia,197977.37,orden_28,Norte,N/A,N/A,113.73,Regular,1,0,197977.37,0.0
+2023-12-25,En preparación,Transferencia,188583.54,orden_31,Poniente,N/A,N/A,1385.76,Regular,0,0,0.0,0.0
+2022-11-16,En tránsito,Efectivo,170947.69,orden_36,Sur,N/A,N/A,1083.52,Regular,0,0,0.0,0.0
+2023-10-29,Entregado,Tarjeta,44600.71,orden_40,Sur,N/A,N/A,185.34,Regular,1,0,44600.71,0.0
+2022-01-21,Entregado,Tarjeta,81640.21,orden_42,Oriente,N/A,N/A,1810.46,Regular,1,0,81640.21,0.0
+2022-05-11,En preparación,Transferencia,73933.08,orden_45,Norte,N/A,N/A,332.64,Regular,0,0,0.0,0.0
+2024-05-30,Cancelado,Transferencia,85185.59,orden_49,Centro,N/A,N/A,1995.41,Regular,0,1,0.0,85185.59
+2023-10-11,Cancelado,Efectivo,26076.37,orden_63,Sur,N/A,N/A,276.97,Regular,0,1,0.0,26076.37
+2023-03-20,En preparación,Transferencia,104968.45,orden_65,Poniente,N/A,N/A,1823.4,Regular,0,0,0.0,0.0
+2023-08-20,Cancelado,Transferencia,107672.42,orden_66,Centro,N/A,N/A,1613.64,Regular,0,1,0.0,107672.42
+2022-12-23,Entregado,Transferencia,176107.92,orden_97,Norte,N/A,N/A,850.7,Regular,1,0,176107.92,0.0
+2022-08-07,En preparación,Transferencia,151191.2,orden_4,Norte,N/A,N/A,1526.37,Regular,0,0,0.0,0.0
+2023-05-08,Entregado,Efectivo,108077.34,orden_12,Centro,N/A,N/A,1628.26,Regular,1,0,108077.34,0.0
+2022-01-15,Entregado,Efectivo,182075.53,orden_26,Poniente,N/A,N/A,574.55,Regular,1,0,182075.53,0.0
+2023-02-21,En preparación,Tarjeta,174983.73,orden_30,Norte,N/A,N/A,1277.0,Regular,0,0,0.0,0.0
+2022-09-21,En tránsito,Efectivo,190106.46,orden_35,Poniente,N/A,N/A,1231.64,Regular,0,0,0.0,0.0
+2022-04-21,Cancelado,Transferencia,18470.88,orden_37,Oriente,N/A,N/A,390.6,Regular,0,1,0.0,18470.88
+2022-11-03,En preparación,Efectivo,82867.02,orden_39,Norte,N/A,N/A,113.73,Regular,0,0,0.0,0.0
+2023-11-13,En tránsito,Efectivo,159634.32,orden_47,Oriente,N/A,N/A,613.54,Regular,0,0,0.0,0.0
+2023-12-14,Cancelado,Transferencia,152201.31,orden_48,Sur,N/A,N/A,185.34,Regular,0,1,0.0,152201.31
+2024-01-09,Entregado,Tarjeta,55358.79,orden_62,Poniente,N/A,N/A,1898.47,Regular,1,0,55358.79,0.0
+2022-03-22,Cancelado,Tarjeta,136300.86,orden_69,Sur,N/A,N/A,964.31,Regular,0,1,0.0,136300.86
+2023-01-15,En preparación,Efectivo,146329.03,orden_77,Poniente,N/A,N/A,1780.49,Regular,0,0,0.0,0.0
+2024-06-13,En preparación,Efectivo,165364.2,orden_86,Oriente,N/A,N/A,855.37,Regular,0,0,0.0,0.0
+2022-03-07,En preparación,Tarjeta,13765.39,orden_94,Sur,N/A,N/A,445.06,Regular,0,0,0.0,0.0
+2022-04-24,Entregado,Transferencia,41628.63,orden_99,Centro,N/A,N/A,1924.79,Regular,1,0,41628.63,0.0
+2022-02-08,Entregado,Tarjeta,55832.56,orden_7,Norte,N/A,N/A,338.26,Regular,1,0,55832.56,0.0
+2023-05-05,En tránsito,Transferencia,131550.6,orden_29,Norte,N/A,N/A,1519.74,Regular,0,0,0.0,0.0
+2022-02-09,En preparación,Efectivo,18594.78,orden_32,Centro,N/A,N/A,1347.01,Regular,0,0,0.0,0.0
+2024-03-20,Cancelado,Transferencia,48689.63,orden_34,Norte,N/A,N/A,828.97,Regular,0,1,0.0,48689.63
+2023-05-09,Entregado,Tarjeta,152561.69,orden_38,Poniente,N/A,N/A,1780.49,Regular,1,0,152561.69,0.0
+2024-01-28,En preparación,Efectivo,62126.82,orden_41,Sur,N/A,N/A,964.31,Regular,0,0,0.0,0.0
+2022-08-19,En tránsito,Efectivo,15218.59,orden_67,Centro,N/A,N/A,1595.88,Regular,0,0,0.0,0.0
+2022-11-30,En preparación,Tarjeta,76028.25,orden_79,Oriente,N/A,N/A,1559.9,Regular,0,0,0.0,0.0
+2023-05-06,En tránsito,Efectivo,62151.37,orden_82,Oriente,N/A,N/A,1810.46,Regular,0,0,0.0,0.0
+2022-10-19,Entregado,Efectivo,55105.86,orden_88,Oriente,N/A,N/A,1022.6,Regular,1,0,55105.86,0.0
+2022-02-05,En tránsito,Efectivo,22577.55,orden_16,Oriente,N/A,N/A,461.85,Regular,0,0,0.0,0.0
+2023-04-24,En preparación,Efectivo,169630.46,orden_21,Sur,N/A,N/A,1328.17,Regular,0,0,0.0,0.0
+2024-04-10,En tránsito,Transferencia,190328.01,orden_22,Poniente,N/A,N/A,1200.6,Regular,0,0,0.0,0.0
+2023-05-12,Cancelado,Transferencia,151723.26,orden_25,Poniente,N/A,N/A,1385.76,Regular,0,1,0.0,151723.26
+2023-10-08,Entregado,Transferencia,39163.42,orden_44,Poniente,N/A,N/A,1780.49,Regular,1,0,39163.42,0.0
+2024-06-07,En tránsito,Transferencia,143176.15,orden_51,Oriente,N/A,N/A,605.66,Regular,0,0,0.0,0.0
+2023-02-20,En tránsito,Efectivo,61551.05,orden_54,Poniente,N/A,N/A,1271.97,Regular,0,0,0.0,0.0
+2022-09-09,Entregado,Efectivo,25799.36,orden_61,Oriente,N/A,N/A,1635.23,Regular,1,0,25799.36,0.0
+2022-02-19,Entregado,Transferencia,151939.8,orden_74,Poniente,N/A,N/A,1231.64,Regular,1,0,151939.8,0.0
+2023-04-02,En tránsito,Transferencia,33970.79,orden_81,Sur,N/A,N/A,1928.83,Regular,0,0,0.0,0.0
+2022-11-07,En preparación,Transferencia,76704.25,orden_98,Sur,N/A,N/A,445.06,Regular,0,0,0.0,0.0
+2023-05-07,Cancelado,Tarjeta,88734.89,orden_8,Norte,N/A,N/A,1456.33,Regular,0,1,0.0,88734.89
+2024-03-16,Cancelado,Efectivo,171501.06,orden_18,Centro,N/A,N/A,1995.41,Regular,0,1,0.0,171501.06
+2022-09-23,Cancelado,Tarjeta,172305.02,orden_23,Centro,N/A,N/A,1236.41,Regular,0,1,0.0,172305.02
+2022-04-05,En preparación,Efectivo,12216.14,orden_43,Oriente,N/A,N/A,444.56,Regular,0,0,0.0,0.0
+2023-04-26,Cancelado,Transferencia,80112.24,orden_60,Poniente,N/A,N/A,1271.97,Regular,0,1,0.0,80112.24
+2024-03-20,En preparación,Efectivo,109499.89,orden_71,Oriente,N/A,N/A,818.12,Regular,0,0,0.0,0.0
+2024-06-13,En preparación,Tarjeta,43892.7,orden_73,Poniente,N/A,N/A,1271.97,Regular,0,0,0.0,0.0
+2023-06-03,Cancelado,Efectivo,102167.59,orden_89,Centro,N/A,N/A,1347.01,Regular,0,1,0.0,102167.59
+2022-10-06,En preparación,Tarjeta,72623.97,orden_91,Poniente,N/A,N/A,1623.16,Regular,0,0,0.0,0.0
+2023-02-22,Cancelado,Tarjeta,185698.33,orden_93,Oriente,N/A,N/A,154.82,Regular,0,1,0.0,185698.33
+2023-09-25,En tránsito,Transferencia,170785.29,orden_5,Poniente,N/A,N/A,1948.11,Regular,0,0,0.0,0.0
+2023-01-09,Entregado,Tarjeta,142059.52,orden_6,Centro,N/A,N/A,1236.41,Regular,1,0,142059.52,0.0
+2023-04-10,En preparación,Efectivo,197116.52,orden_10,Norte,N/A,N/A,1519.74,Regular,0,0,0.0,0.0
+2024-01-17,Entregado,Tarjeta,75995.81,orden_11,Oriente,N/A,N/A,1635.23,Regular,1,0,75995.81,0.0
+2024-03-14,Cancelado,Efectivo,83084.24,orden_15,Norte,N/A,N/A,113.73,Regular,0,1,0.0,83084.24
+2022-07-05,Cancelado,Tarjeta,46057.64,orden_20,Norte,N/A,N/A,1519.74,Regular,0,1,0.0,46057.64
+2024-06-22,En tránsito,Efectivo,73814.03,orden_55,Oriente,N/A,N/A,928.74,Regular,0,0,0.0,0.0
+2023-03-27,Cancelado,Tarjeta,96902.9,orden_58,Norte,N/A,N/A,932.16,Regular,0,1,0.0,96902.9
+2022-01-23,Entregado,Tarjeta,106409.91,orden_64,Norte,N/A,N/A,988.86,Regular,1,0,106409.91,0.0
+2022-04-13,En preparación,Tarjeta,38707.91,orden_75,Oriente,N/A,N/A,1035.96,Regular,0,0,0.0,0.0
+2023-04-02,En tránsito,Tarjeta,102726.16,orden_78,Oriente,N/A,N/A,1411.96,Regular,0,0,0.0,0.0
+2023-03-04,Entregado,Efectivo,151690.03,orden_80,Poniente,N/A,N/A,1580.96,Regular,1,0,151690.03,0.0
+2022-08-04,En preparación,Tarjeta,135716.85,orden_83,Norte,N/A,N/A,1957.55,Regular,0,0,0.0,0.0
+2023-08-27,Cancelado,Efectivo,197288.08,orden_87,Centro,N/A,N/A,1347.01,Regular,0,1,0.0,197288.08
+2023-05-14,En tránsito,Transferencia,135211.93,orden_17,Oriente,N/A,N/A,1635.23,Regular,0,0,0.0,0.0
+2023-02-03,Cancelado,Efectivo,140914.68,orden_19,Centro,N/A,N/A,1347.01,Regular,0,1,0.0,140914.68
+2022-06-18,En tránsito,Tarjeta,101127.88,orden_24,Oriente,N/A,N/A,1963.06,Regular,0,0,0.0,0.0
+2023-09-15,Cancelado,Transferencia,70713.5,orden_27,Norte,N/A,N/A,1215.62,Regular,0,1,0.0,70713.5
+2023-11-13,Cancelado,Transferencia,177441.7,orden_46,Norte,N/A,N/A,1456.33,Regular,0,1,0.0,177441.7
+2022-01-17,En preparación,Transferencia,91424.91,orden_50,Centro,N/A,N/A,1541.02,Regular,0,0,0.0,0.0
+2023-07-14,En preparación,Transferencia,165826.58,orden_52,Norte,N/A,N/A,352.13,Regular,0,0,0.0,0.0
+2023-09-19,Entregado,Efectivo,147296.41,orden_53,Oriente,N/A,N/A,1963.06,Regular,1,0,147296.41,0.0
+2022-08-14,En preparación,Efectivo,113992.02,orden_56,Sur,N/A,N/A,1328.17,Regular,0,0,0.0,0.0
+2023-09-02,En preparación,Transferencia,110591.61,orden_68,Sur,N/A,N/A,1328.17,Regular,0,0,0.0,0.0
+2023-10-13,Cancelado,Tarjeta,198622.39,orden_70,Norte,N/A,N/A,113.73,Regular,0,1,0.0,198622.39
+2023-07-16,Entregado,Tarjeta,40899.26,orden_72,Centro,N/A,N/A,1056.63,Regular,1,0,40899.26,0.0
+2022-08-23,En tránsito,Tarjeta,151058.57,orden_85,Oriente,N/A,N/A,232.16,Regular,0,0,0.0,0.0
+2023-07-28,Entregado,Transferencia,66970.39,orden_95,Oriente,N/A,N/A,855.37,Regular,1,0,66970.39,0.0
+2022-10-26,En tránsito,Tarjeta,75163.6,orden_100,Oriente,N/A,N/A,664.18,Regular,0,0,0.0,0.0
+2023-02-18,En preparación,Tarjeta,121749.79,orden_9,Poniente,N/A,N/A,1948.11,Regular,0,0,0.0,0.0
+2022-01-16,Entregado,Tarjeta,168699.7,orden_14,Poniente,N/A,N/A,659.98,Regular,1,0,168699.7,0.0
+2022-02-13,En tránsito,Tarjeta,60115.39,orden_33,Centro,N/A,N/A,1628.26,Regular,0,0,0.0,0.0
+2023-01-07,Entregado,Transferencia,54679.23,orden_57,Poniente,N/A,N/A,860.37,Regular,1,0,54679.23,0.0
+2023-06-08,En preparación,Tarjeta,65446.18,orden_59,Oriente,N/A,N/A,233.0,Regular,0,0,0.0,0.0
+2022-02-15,En tránsito,Tarjeta,72390.5,orden_76,Norte,N/A,N/A,338.26,Regular,0,0,0.0,0.0
+2024-01-23,Entregado,Efectivo,117435.34,orden_84,Sur,N/A,N/A,1156.16,Regular,1,0,117435.34,0.0
+2023-10-28,Entregado,Efectivo,179474.96,orden_90,Oriente,N/A,N/A,664.18,Regular,1,0,179474.96,0.0
+2023-09-02,En preparación,Efectivo,190572.76,orden_92,Oriente,N/A,N/A,233.0,Regular,0,0,0.0,0.0
+2023-07-07,En tránsito,Transferencia,165947.93,orden_96,Norte,N/A,N/A,276.49,Regular,0,0,0.0,0.0
+2026-03-30,En preparación,Transferencia,285000.0,orden_demo_1,Sur,N/A,N/A,1295.17,Regular,0,0,0.0,0.0
+2026-03-30,En preparación,Tarjeta,125000.0,orden_101,Norte,N/A,N/A,1640.14,Regular,0,0,0.0,0.0
