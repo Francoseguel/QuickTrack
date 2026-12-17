@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Informe Técnico EFT — QuickTrack (BDY0101)</title>
+<style>
+  @page {
+    size: letter;
+    margin: 18mm 17mm 20mm 17mm;
+    @top-left {
+      content: "DUOC UC · BDY0101 Bases de Datos No Relacionales · EFT";
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 7.5pt;
+      color: #64748b;
+    }
+    @top-right {
+      content: "Caso QuickTrack (Forma B)";
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 7.5pt;
+      color: #64748b;
+    }
+    @bottom-left {
+      content: "Martín Papic · Felipe Ángel · Franco Seguel";
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 7.5pt;
+      color: #64748b;
+    }
+    @bottom-right {
+      content: "Página " counter(page) " de " counter(pages);
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 7.5pt;
+      font-weight: 600;
+      color: #0f4c5c;
+    }
+  }
+  @page :first {
+    margin: 0;
+    @top-left { content: none; }
+    @top-right { content: none; }
+    @bottom-left { content: none; }
+    @bottom-right { content: none; }
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+    font-size: 9.6pt;
+    line-height: 1.48;
+    color: #1e293b;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* PORTADA */
+  .cover {
+    width: 100%;
+    height: 279mm;
+    background: linear-gradient(145deg, #0b2538 0%, #0f4c5c 55%, #16697a 100%);
+    color: #ffffff;
+    padding: 28mm 22mm 22mm 22mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    page-break-after: always;
+  }
+  .cover-top {
+    border-left: 4px solid #38bdf8;
+    padding-left: 14px;
+  }
+  .cover-inst {
+    font-size: 11pt;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #bae6fd;
+    font-weight: 700;
+  }
+  .cover-course {
+    font-size: 10.5pt;
+    color: #e0f2fe;
+    margin-top: 4px;
+  }
+  .cover-main {
+    margin-top: 22mm;
+  }
+  .cover-badge {
+    display: inline-block;
+    background: rgba(56, 189, 248, 0.22);
+    border: 1px solid #7dd3fc;
+    color: #e0f2fe;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 9pt;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .cover h1 {
+    font-size: 27pt;
+    line-height: 1.15;
+    margin: 0 0 14px 0;
+    color: #ffffff;
+    border: none;
+    padding: 0;
+  }
+  .cover-sub {
+    font-size: 12.5pt;
+    color: #cbd5e1;
+    line-height: 1.45;
+    max-width: 92%;
+  }
+  .cover-kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 18mm;
+  }
+  .cover-kpi {
+    background: rgba(255, 255, 255, 0.10);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+  .cover-kpi .val {
+    font-size: 15pt;
+    font-weight: 800;
+    color: #38bdf8;
+  }
+  .cover-kpi .lbl {
+    font-size: 8pt;
+    color: #e2e8f0;
+    margin-top: 2px;
+  }
+  .cover-meta {
+    background: rgba(11, 37, 56, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 10px;
+    padding: 16px 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 20px;
+    font-size: 9.5pt;
+  }
+  .cover-meta .item span {
+    display: block;
+    font-size: 7.5pt;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #7dd3fc;
+    font-weight: 700;
+  }
+  .cover-meta .item strong {
+    color: #ffffff;
+    font-weight: 600;
+  }
+  .pending-tag {
+    background: #fef08a;
+    color: #854d0e;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 8.5pt;
+  }
+
+  /* TIPOGRAFÍA Y SECCIONES */
+  h1, h2, h3, h4 {
+    color: #0b2538;
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+  h2 {
+    font-size: 14pt;
+    border-bottom: 2.2px solid #0f4c5c;
+    padding-bottom: 4px;
+    margin: 18px 0 10px 0;
+    color: #0f4c5c;
+  }
+  h3 {
+    font-size: 11pt;
+    margin: 13px 0 6px 0;
+    color: #0b2538;
+  }
+  h4 {
+    font-size: 9.8pt;
+    margin: 9px 0 4px 0;
+    color: #16697a;
+  }
+  p { margin: 0 0 8px 0; text-align: justify; }
+  ul, ol { margin: 4px 0 9px 0; padding-left: 19px; }
+  li { margin-bottom: 3.5px; }
+
+  .ie-badge {
+    display: inline-block;
+    background: #e0f2fe;
+    color: #0369a1;
+    border: 1px solid #bae6fd;
+    font-size: 7.5pt;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 999px;
+    vertical-align: middle;
+    margin-left: 6px;
+  }
+
+  /* TABLA DE CONTENIDO */
+  .toc-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-left: 4px solid #0f4c5c;
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 8px 0 16px 0;
+  }
+  .toc-title {
+    font-size: 13pt;
+    font-weight: 800;
+    color: #0f4c5c;
+    margin: 0 0 10px 0;
+  }
+  .toc-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .toc-list li {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px dotted #cbd5e1;
+    padding: 4px 0;
+    font-size: 9.3pt;
+  }
+  .toc-list li.sub {
+    padding-left: 16px;
+    font-size: 8.8pt;
+    color: #475569;
+  }
+  .toc-list a {
+    color: inherit;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .toc-list li.sub a { font-weight: 400; }
+
+  /* TABLAS */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 12px 0;
+    font-size: 8.4pt;
+    page-break-inside: auto;
+  }
+  thead { display: table-header-group; }
+  tr { page-break-inside: avoid; break-inside: avoid; }
+  th {
+    background: #0f4c5c;
+    color: #ffffff;
+    text-align: left;
+    padding: 6px 7px;
+    font-weight: 700;
+    border: 1px solid #0b3a47;
+  }
+  td {
+    padding: 5.5px 7px;
+    border: 1px solid #cbd5e1;
+    vertical-align: top;
+  }
+  tbody tr:nth-child(even) { background: #f8fafc; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .c { text-align: center; }
+
+  /* TAGS DE DECISIÓN RICE */
+  .tag-keep { background: #dcfce7; color: #166534; font-weight: 700; padding: 1px 6px; border-radius: 4px; font-size: 7.8pt; }
+  .tag-eval { background: #fef9c3; color: #854d0e; font-weight: 700; padding: 1px 6px; border-radius: 4px; font-size: 7.8pt; }
+  .tag-drop { background: #fee2e2; color: #991b1b; font-weight: 700; padding: 1px 6px; border-radius: 4px; font-size: 7.8pt; }
+
+  /* CAJAS DESTACADAS Y CÓDIGO */
+  .callout {
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+    border-left: 4px solid #0284c7;
+    border-radius: 6px;
+    padding: 9px 12px;
+    margin: 8px 0 11px 0;
+    page-break-inside: avoid;
+  }
+  .callout.warn {
+    background: #fffbeb;
+    border-color: #fde68a;
+    border-left-color: #d97706;
+  }
+  .callout.good {
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+    border-left-color: #16a34a;
+  }
+  code {
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 8.3pt;
+    background: #f1f5f9;
+    color: #0f4c5c;
+    padding: 1px 4px;
+    border-radius: 3px;
+  }
+  pre {
+    background: #0f172a;
+    color: #e2e8f0;
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 7.8pt;
+    line-height: 1.38;
+    padding: 9px 11px;
+    border-radius: 6px;
+    overflow-x: hidden;
+    white-space: pre-wrap;
+    margin: 6px 0 10px 0;
+    page-break-inside: avoid;
+  }
+
+  /* TARJETAS KPI */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 8px 0 12px 0;
+    page-break-inside: avoid;
+  }
+  .kpi-card {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-top: 3.5px solid #0f4c5c;
+    border-radius: 6px;
+    padding: 8px 10px;
+  }
+  .kpi-card.alert { border-top-color: #dc2626; }
+  .kpi-card .k-label { font-size: 7.5pt; text-transform: uppercase; color: #64748b; font-weight: 700; }
+  .kpi-card .k-val { font-size: 14pt; font-weight: 800; color: #0b2538; margin: 2px 0; }
+  .kpi-card .k-sub { font-size: 7.6pt; color: #475569; }
+
+  /* IMÁGENES Y PLACEHOLDERS DE POWER BI */
+  .figure {
+    margin: 9px 0 12px 0;
+    text-align: center;
+    page-break-inside: avoid;
+  }
+  .figure img {
+    max-width: 100%;
+    max-height: 88mm;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    object-fit: contain;
+  }
+  .figure .caption {
+    font-size: 8pt;
+    color: #475569;
+    margin-top: 4px;
+    font-style: italic;
+  }
+  .pbi-placeholder {
+    border: 2px dashed #0284c7;
+    background: #f0f9ff;
+    border-radius: 8px;
+    padding: 18px 16px;
+    text-align: center;
+    margin: 8px 0 12px 0;
+    page-break-inside: avoid;
+  }
+  .pbi-placeholder .ph-title {
+    font-size: 10pt;
+    font-weight: 800;
+    color: #0369a1;
+    margin-bottom: 4px;
+  }
+  .pbi-placeholder .ph-desc {
+    font-size: 8.3pt;
+    color: #334155;
+    margin: 0;
+    text-align: center;
+  }
+  .ev-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin: 8px 0 12px 0;
+    page-break-inside: avoid;
+  }
+  .ev-grid .figure { margin: 0; }
+  .ev-grid .figure img { max-height: 58mm; }
+
+  .page-break { page-break-before: always; break-before: page; }
+</style>
+</head>
+<body>
+
+<!-- ==================== PORTADA ==================== -->
+<div class="cover">
+  <div class="cover-top">
+    <div class="cover-inst">Duoc UC · Escuela de Informática y Telecomunicaciones</div>
+    <div class="cover-course">Asignatura: BDY0101 — Bases de Datos No Relacionales · Evaluación Final Transversal (EFT · 40 %)</div>
+  </div>
+
+  <div class="cover-main">
+    <div class="cover-badge">Informe Técnico Final · Caso de Negocio QuickTrack (Forma B)</div>
+    <h1>Arquitectura NoSQL, Pipeline ETL Analítico y Visualización Inteligente en Power BI</h1>
+    <div class="cover-sub">
+      Solución integral de explotación de datos no relacionales sobre <strong>MongoDB Atlas</strong>,
+      servicios <strong>API REST (FastAPI)</strong>, respaldo cloud en <strong>Azure Data Factory</strong>,
+      auditoría empírica <strong>RICE</strong> y tablero ejecutivo interactivo en <strong>Power BI Desktop</strong>
+      para la toma de decisiones logísticas en tiempo real.
+    </div>
+
+    <div class="cover-kpi-strip">
+      <div class="cover-kpi"><div class="val">5</div><div class="lbl">Colecciones NoSQL (500 docs)</div></div>
+      <div class="cover-kpi"><div class="val">$10,94M</div><div class="lbl">Facturación auditada</div></div>
+      <div class="cover-kpi"><div class="val">17 DAX</div><div class="lbl">Medidas en 4 páginas BI</div></div>
+      <div class="cover-kpi"><div class="val">12 / 12</div><div class="lbl">Tests API REST OK</div></div>
+    </div>
+  </div>
+
+  <div class="cover-meta">
+    <div class="item">
+      <span>Estudiantes (Equipo)</span>
+      <strong>Martín Papic · Felipe Ángel · Franco Seguel</strong>
+    </div>
+    <div class="item">
+      <span>Docente</span>
+      <strong>Germán Barrientos Tereucán</strong>
+    </div>
+    <div class="item">
+      <span>Asignatura y Sección</span>
+      <strong>BDY0101 — Bases de Datos No Relacionales · <span class="pending-tag">[Completar Sección]</span></strong>
+    </div>
+    <div class="item">
+      <span>Fecha de Entrega</span>
+      <strong>17 de diciembre de 2026</strong>
+    </div>
+    <div class="item" style="grid-column: span 2;">
+      <span>Repositorio Oficial (Rama Final: martin)</span>
+      <strong>https://github.com/Francoseguel/QuickTrack/tree/martin</strong>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== TABLA DE CONTENIDO ==================== -->
+<div class="toc-box">
+  <div class="toc-title">Tabla de Contenido</div>
+  <ul class="toc-list">
+    <li><a href="#sec1">1. Objetivos del Proyecto y Fundamentos NoSQL (IE1, IE2)</a><span>Sección 1</span></li>
+    <li class="sub"><a href="#sec1-1">1.1 Objetivo General y Objetivos Específicos</a><span>1.1</span></li>
+    <li class="sub"><a href="#sec1-2">1.2 Ventajas y Limitaciones de NoSQL frente a Bases Relacionales (IE1)</a><span>1.2</span></li>
+    <li class="sub"><a href="#sec1-3">1.3 Cargas de Trabajo Empresariales donde NoSQL es más Eficiente (IE2)</a><span>1.3</span></li>
+    <li><a href="#sec2">2. Descripción de la Necesidad Cubierta con el Proyecto (IE1–IE4)</a><span>Sección 2</span></li>
+    <li><a href="#sec3">3. Descripción del Proceso Completo (IE3–IE12)</a><span>Sección 3</span></li>
+    <li class="sub"><a href="#sec3-1">3.1 Configuración de MongoDB Atlas y Seguridad (IE3)</a><span>3.1</span></li>
+    <li class="sub"><a href="#sec3-2">3.2 Extracción, Consultas Complejas, Estructuras Anidadas e Indexación (IE4, IE7)</a><span>3.2</span></li>
+    <li class="sub"><a href="#sec3-3">3.3 Operaciones CRUD Transaccionales y Validación de Integridad (IE5)</a><span>3.3</span></li>
+    <li class="sub"><a href="#sec3-4">3.4 Integración con API REST (FastAPI) y Flujo Cloud (IE6, IE10)</a><span>3.4</span></li>
+    <li class="sub"><a href="#sec3-5">3.5 Almacenamiento Intermedio, ETL Analítico y Carga en Power BI (IE8–IE12)</a><span>3.5</span></li>
+    <li><a href="#sec4">4. Transformación de Datos y Modelado Analítico (IE8–IE11)</a><span>Sección 4</span></li>
+    <li class="sub"><a href="#sec4-1">4.1 Elección y Justificación de Atributos — Auditoría Empírica RICE</a><span>4.1</span></li>
+    <li class="sub"><a href="#sec4-2">4.2 Transformaciones Estructurales, Semánticas y de Formato (IE8)</a><span>4.2</span></li>
+    <li class="sub"><a href="#sec4-3">4.3 Agregaciones, Modelo Tabular y Cálculos DAX (IE11)</a><span>4.3</span></li>
+    <li><a href="#sec5">5. Diseño del Dashboard en Power BI (IE9, IE12, IE13, IE14)</a><span>Sección 5</span></li>
+    <li class="sub"><a href="#sec5-1">5.1 Justificación de Power BI como Herramienta de Visualización (IE9)</a><span>5.1</span></li>
+    <li class="sub"><a href="#sec5-2">5.2 Estructura de las 4 Páginas, KPIs Clave y Espacios de Captura (IE12)</a><span>5.2</span></li>
+    <li class="sub"><a href="#sec5-3">5.3 Justificación Analítica del 100 % de las Visualizaciones (IE13)</a><span>5.3</span></li>
+    <li class="sub"><a href="#sec5-4">5.4 Reportes Automatizados y Actualización en Tiempo Real (IE14)</a><span>5.4</span></li>
+    <li><a href="#sec6">6. Diagrama de Arquitectura del Flujo de Datos (IE3, IE6, IE7, IE9–IE11)</a><span>Sección 6</span></li>
+    <li><a href="#sec7">7. Análisis de Resultados y Reflexión (IE2, IE13, IE14)</a><span>Sección 7</span></li>
+    <li><a href="#sec8">Anexo: Declaración de Uso de Inteligencia Artificial y Distribución del Equipo</a><span>Anexo</span></li>
+  </ul>
+</div>
+
+<!-- ==================== SECCIÓN 1 ==================== -->
+<h2 id="sec1">1. Objetivos del Proyecto y Fundamentos NoSQL <span class="ie-badge">IE1 · IE2</span></h2>
+
+<h3 id="sec1-1">1.1 Objetivo General y Objetivos Específicos</h3>
+<p>
+  <strong>QuickTrack</strong> es una empresa chilena de logística express nacional que gestiona envíos, rutas interurbanas,
+  trazabilidad de paquetes y satisfacción de clientes. Al operar sobre documentos JSON semiestructurados con historiales de
+  estados anidados, la compañía requiere una solución integral que conecte su capa transaccional NoSQL con analítica de negocios.
+</p>
+<div class="callout">
+  <strong>Objetivo General:</strong> Diseñar, implementar y validar una solución integral de datos no relacionales sobre
+  <strong>MongoDB Atlas</strong> para QuickTrack, incorporando consultas optimizadas, operaciones CRUD, integración en tiempo real
+  vía <strong>API REST (FastAPI)</strong>, extracción y transformación analítica (<strong>Python / Pandas / RICE</strong> y respaldo
+  en <strong>Azure Data Factory</strong>) y un tablero interactivo en <strong>Power BI Desktop</strong> que transforme los registros
+  operativos en KPIs accionables para la toma de decisiones.
+</div>
+<ul>
+  <li><strong>Fundamentar la arquitectura NoSQL (IE1, IE2):</strong> Contrastar ventajas, limitaciones y cargas de trabajo empresariales donde el modelo documental supera al modelo relacional tradicional.</li>
+  <li><strong>Configurar y operar el entorno NoSQL (IE3, IE4, IE5):</strong> Desplegar <code>quicktrack_db</code> en MongoDB Atlas con 5 colecciones, índices estratégicos, consultas de agregación y operaciones CRUD con actualizaciones atómicas (<code>$set</code>, <code>$push</code>).</li>
+  <li><strong>Integrar servicios y extraer estructuras anidadas (IE6, IE7):</strong> Exponer endpoints RESTful en FastAPI y construir tuberías <code>$lookup</code> / <code>$unwind</code> capaces de explotar el arreglo embebido <code>seguimiento.historial[]</code>.</li>
+  <li><strong>Transformar, modelar y visualizar en tiempo real (IE8–IE14):</strong> Aplicar auditoría empírica RICE, modelar 6 tablas planas y 17 medidas DAX en Power BI (<code>mongoBD_ev2.pbip</code>) con actualización directa desde Atlas.</li>
+</ul>
+
+<h3 id="sec1-2">1.2 Ventajas y Limitaciones de NoSQL frente a Bases Relacionales <span class="ie-badge">IE1</span></h3>
+<p>
+  Para sustentar la elección tecnológica del caso QuickTrack, la siguiente tabla sintetiza <strong>cuatro ventajas</strong> y
+  <strong>cuatro limitaciones</strong> críticas de las bases de datos NoSQL frente a los motores relacionales (RDBMS),
+  vinculadas a aplicaciones empresariales concretas:
+</p>
+<table>
+  <thead>
+    <tr>
+      <th style="width:12%">Dimensión</th>
+      <th style="width:24%">Característica NoSQL</th>
+      <th style="width:36%">Análisis Técnico frente a SQL (RDBMS)</th>
+      <th style="width:28%">Aplicación Empresarial Concreta</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><span class="tag-keep">Ventaja 1</span></td>
+      <td><strong>Esquema flexible (Schema-on-Read)</strong></td>
+      <td>Permite evolucionar documentos agregando campos nuevos sin ejecutar migraciones <code>ALTER TABLE</code> ni bloquear tablas productivas.</td>
+      <td><strong>QuickTrack / E-commerce (Mercado Libre):</strong> Permite sumar nuevos atributos de despacho o especificaciones de producto sin detener la operación.</td>
+    </tr>
+    <tr>
+      <td><span class="tag-keep">Ventaja 2</span></td>
+      <td><strong>Modelado de estructuras embebidas</strong></td>
+      <td>Almacena arreglos y subdocumentos dentro de un mismo registro JSON/BSON, evitando múltiples <code>JOIN</code> costosos en lecturas frecuentes.</td>
+      <td><strong>Trazabilidad logística (QuickTrack / Chilexpress):</strong> El historial completo de hitos (<code>seguimiento.historial[]</code>) se recupera en una sola lectura.</td>
+    </tr>
+    <tr>
+      <td><span class="tag-keep">Ventaja 3</span></td>
+      <td><strong>Escalabilidad horizontal nativa (Sharding)</strong></td>
+      <td>Distribuye colecciones en clústeres de nodos distribuidos con replicación automática (Replica Sets), evitando cuellos de botella de escalado vertical.</td>
+      <td><strong>Streaming y redes sociales (Netflix / Uber):</strong> Soportan millones de escrituras simultáneas de eventos y telemetría geográfica.</td>
+    </tr>
+    <tr>
+      <td><span class="tag-keep">Ventaja 4</span></td>
+      <td><strong>Alta velocidad de escritura y baja latencia</strong></td>
+      <td>Operaciones atómicas por documento (<code>$push</code>, <code>$inc</code>) reducen bloqueos entre tablas y aceleran flujos orientados a APIs JSON.</td>
+      <td><strong>APIs móviles en terreno (QuickTrack / Rappi):</strong> Los repartidores registran cambios de estado en milisegundos sin contención de tablas.</td>
+    </tr>
+    <tr>
+      <td><span class="tag-drop">Limitación 1</span></td>
+      <td><strong>Menor soporte nativo a integridad referencial</strong></td>
+      <td>No existen llaves foráneas estrictas (<code>FOREIGN KEY</code>) aplicadas automáticamente por el motor entre colecciones distintas.</td>
+      <td><strong>QuickTrack (hallazgo real):</strong> Permitió que <code>ordenes_entrega.estado</code> y <code>seguimiento.estado_actual</code> se desincronizaran en el 82 % de las órdenes; exige validación en app/ETL.</td>
+    </tr>
+    <tr>
+      <td><span class="tag-drop">Limitación 2</span></td>
+      <td><strong>Consultas analíticas multi-entidad más costosas</strong></td>
+      <td>Los cruces <code>$lookup</code> sobre grandes volúmenes son menos eficientes que los <code>JOIN</code> relacionales con optimizadores maduros y vistas materializadas.</td>
+      <td><strong>Data Warehousing financiero (ERP SAP / Banca):</strong> Para reportes contables masivos sigue siendo necesario exportar a modelos estrella/tabulares (como Power BI).</td>
+    </tr>
+    <tr>
+      <td><span class="tag-drop">Limitación 3</span></td>
+      <td><strong>Transacciones ACID multi-documento más complejas</strong></td>
+      <td>Aunque MongoDB 4+ soporta transacciones multi-documento, implican sobrecosto de latencia frente a la atomicidad nativa de un RDBMS.</td>
+      <td><strong>Core bancario y pagos interbancarios (Transbank / Bancos):</strong> Donde cada transferencia exige consistencia estricta inmediata entre cuentas múltiples.</td>
+    </tr>
+    <tr>
+      <td><span class="tag-drop">Limitación 4</span></td>
+      <td><strong>Duplicación de datos y falta de estandarización</strong></td>
+      <td>La desnormalización incrementa el espacio en disco y cada motor NoSQL (Mongo, Cassandra, Neo4j) posee su propio lenguaje de consulta, no un estándar único como SQL.</td>
+      <td><strong>Sistemas corporativos multidepartamento (Hospitales / RR.HH.):</strong> Aumenta la curva de aprendizaje y el riesgo de datos desactualizados si se replican campos sin gobernanza.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="sec1-3">1.3 Situaciones de Carga de Trabajo donde NoSQL es más Eficiente <span class="ie-badge">IE2</span></h3>
+<p>
+  Se clasifican <strong>cuatro cargas de trabajo empresariales</strong> en las que una arquitectura NoSQL ofrece eficiencia superior
+  a una base de datos relacional, respaldadas por casos reales:
+</p>
+<table>
+  <thead>
+    <tr>
+      <th style="width:22%">Tipo de Carga de Trabajo</th>
+      <th style="width:30%">Por qué NoSQL supera a Relacional</th>
+      <th style="width:24%">Modelo NoSQL Óptimo</th>
+      <th style="width:24%">Ejemplo Empresarial Real</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>1. Ingesta masiva de eventos y trazabilidad en tiempo real</strong></td>
+      <td>Escrituras continuas de baja latencia agregando hitos con <code>$push</code> en arreglos embebidos, sin fragmentar el historial en tablas hijas.</td>
+      <td>Documental / Series Temporales (MongoDB, Cosmos DB)</td>
+      <td><strong>QuickTrack / Uber / FedEx:</strong> Registro constante de estados de paquetes (<code>En preparación → Entregado</code>) y coordenadas GPS.</td>
+    </tr>
+    <tr>
+      <td><strong>2. Catálogos con atributos heterogéneos y cambiantes</strong></td>
+      <td>Evita tablas con cientos de columnas nulas o antipatrones EAV (Entidad-Atributo-Valor); cada ítem guarda solo sus atributos propios.</td>
+      <td>Documental (MongoDB Atlas)</td>
+      <td><strong>Amazon / Falabella / Mercado Libre:</strong> Un refrigerador, una zapatilla y un libro comparten el mismo catálogo JSON con atributos completamente distintos.</td>
+    </tr>
+    <tr>
+      <td><strong>3. Gestión de sesiones, perfiles y caché de alta concurrencia</strong></td>
+      <td>Lecturas y escrituras por clave primaria en memoria con tiempos sub-milisegundo y expiración automática (TTL), sin overhead relacional.</td>
+      <td>Clave-Valor (Redis / DynamoDB)</td>
+      <td><strong>Netflix / Spotify / Pasarelas de tickets:</strong> Manejo de millones de sesiones activas, carritos de compra y recomendaciones personalizadas en vivo.</td>
+    </tr>
+    <tr>
+      <td><strong>4. Análisis de relaciones complejas y detección de fraude</strong></td>
+      <td>Recorrer saltos de múltiples niveles (grafos de cuentas, dispositivos y rutas) requiere <code>JOIN</code> recursivos muy lentos en SQL, pero es instantáneo por punteros en grafos.</td>
+      <td>Grafos (Neo4j / Cosmos DB Gremlin)</td>
+      <td><strong>PayPal / LinkedIn:</strong> Detección de anillos de fraude en pagos en milisegundos y cálculo de conexiones de 2.º y 3.er grado.</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- ==================== SECCIÓN 2 ==================== -->
+<div class="page-break"></div>
+<h2 id="sec2">2. Descripción de la Necesidad Cubierta con el Proyecto <span class="ie-badge">IE1 · IE2 · IE3 · IE4</span></h2>
+<p>
+  Aunque QuickTrack captura ágilmente sus eventos diarios en formato JSON, sus registros están repartidos en cinco colecciones
+  (<code>clientes</code>, <code>ordenes_entrega</code>, <code>rutas</code>, <code>seguimiento</code> y <code>valoraciones</code>)
+  con dos obstáculos críticos: (1) una inconsistencia de tipo entre <code>ordenes_entrega.cliente_id</code> (<code>"cli_99"</code>)
+  y <code>clientes._id</code> (entero <code>99</code>), y (2) la presencia de arreglos anidados (<code>historial[]</code>) y atributos
+  PII no agregables directamente en herramientas de Inteligencia de Negocios.
+</p>
+<div class="callout good">
+  <strong>Pregunta General de Negocio:</strong> ¿Cuál es el volumen de órdenes, la facturación total, la tasa de cumplimiento/cancelación
+  y la satisfacción del cliente en QuickTrack, desagregados por zona logística, período temporal y medio de pago?
+</div>
+<table>
+  <thead>
+    <tr>
+      <th style="width:22%">Área Funcional / Nivel</th>
+      <th style="width:26%">Eje Analítico y Pregunta</th>
+      <th style="width:24%">Necesidad Operativa Detectada</th>
+      <th style="width:28%">Decisión Habilitada con Datos Reales</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Mandos Medios — Operaciones</strong> (Gestión Táctica)</td>
+      <td><strong>Eje 1 (Temporal y Geográfico):</strong> ¿Qué zonas concentran más despachos y facturación mes a mes?</td>
+      <td>Desconocimiento de la concentración zonal y estacionalidad de la demanda.</td>
+      <td>Reasignar flota hacia <strong>Poniente</strong> ($2.751.194; 25,15 % de ingresos) y <strong>Oriente</strong> (26 órdenes), reforzando picos como 2023-T2 ($1.581.181).</td>
+    </tr>
+    <tr>
+      <td><strong>Gerencia Comercial y Finanzas</strong> (Planificación Estratégica)</td>
+      <td><strong>Eje 2 (Financiero):</strong> ¿Cómo se distribuyen los ingresos por medio de pago en cada zona?</td>
+      <td>Falta de visibilidad sobre recaudación por canal y rentabilidad media por envío.</td>
+      <td>Optimizar convenios de pago: <strong>Transferencia</strong> lidera en Norte (50,4 %) y Poniente (41,2 %), mientras <strong>Efectivo</strong> domina Sur (53,7 %) y Centro (49,7 %).</td>
+    </tr>
+    <tr>
+      <td><strong>Supervisión Logística y Calidad</strong> (Control Operacional)</td>
+      <td><strong>Eje 3 (Cumplimiento y Satisfacción):</strong> ¿Qué % termina Entregado vs. Cancelado y qué zonas concentran reclamos?</td>
+      <td>Incapacidad de auditar rutas con alta cancelación, valoraciones críticas y desfases de estado.</td>
+      <td>Intervenir de inmediato <strong>Zona Centro</strong> (47,1 % cancelación; nota 2,71/5; rutas de 1.553 km) y corregir el <strong>82 % de desincronización</strong> entre orden y seguimiento.</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- ==================== SECCIÓN 3 ==================== -->
+<h2 id="sec3">3. Descripción del Proceso Completo <span class="ie-badge">IE3 · IE4 · IE5 · IE6 · IE7 · IE8–IE12</span></h2>
+
+<h3 id="sec3-1">3.1 Configuración de MongoDB Atlas y Seguridad (IE3)</h3>
+<p>
+  Se desplegó el clúster en <strong>MongoDB Atlas (M0, AWS São Paulo, Replica Set de 3 nodos, MongoDB 8.0)</strong> alojando la base
+  <code>quicktrack_db</code> con 5 colecciones (100 documentos cada una, 500 documentos en total, período enero 2022 – junio 2024).
+  La conexión se centraliza en <code>config/database.py</code> mediante variables de entorno (<code>.env</code> excluido por <code>.gitignore</code>),
+  certificado TLS/SSL (<code>certifi</code>) y timeout de 5 segundos.
+</p>
+<table>
+  <thead>
+    <tr>
+      <th style="width:24%">Parámetro de Configuración</th>
+      <th style="width:38%">Valor Implementado</th>
+      <th style="width:38%">Propósito Técnico y Seguridad</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Base de Datos y Colecciones</strong></td><td><code>quicktrack_db</code>: <code>clientes</code>, <code>ordenes_entrega</code>, <code>rutas</code>, <code>seguimiento</code>, <code>valoraciones</code></td><td>Separación lógica por dominio de negocio, combinando referenciación y arreglo embebido <code>historial[]</code>.</td></tr>
+    <tr><td><strong>Control de Acceso (RBAC)</strong></td><td>Usuario dedicado <code>admin_quicktrack</code> / <code>quick_app_user</code> con rol <code>readWrite</code></td><td>Principio de mínimo privilegio; credenciales aisladas en <code>.env</code> (plantilla pública en <code>.env.example</code>).</td></tr>
+    <tr><td><strong>Consistencia y Transporte</strong></td><td><code>mongodb+srv://</code> + TLS 1.2+ (<code>certifi</code>) + <code>w=majority</code> / <code>retryWrites=true</code></td><td>Cifrado en tránsito y garantía de escritura durable en la mayoría del Replica Set.</td></tr>
+    <tr><td><strong>Validación de Esquema</strong></td><td>Regla <code>$jsonSchema</code> en <code>ordenes_entrega</code> + modelos <code>Pydantic</code> en API</td><td>Previene estados o medios de pago inválidos y montos negativos tanto en motor como en capa de servicio.</td></tr>
+  </tbody>
+</table>
+
+<h3 id="sec3-2">3.2 Extracción desde MongoDB, Consultas Complejas e Indexación (IE4, IE7)</h3>
+<p>
+  La ingesta inicial (<code>scripts/cargar_atlas.py</code>) lee formatos heterogéneos (JSON Array en <code>clientes.json</code> y NDJSON
+  en las otras cuatro colecciones) y crea el campo normalizado <code>cliente_num_id</code> (ej. <code>"cli_99" → 99</code>) para habilitar
+  cruces eficientes. Sobre la base operativa se definieron <strong>3 índices estratégicos</strong> y <strong>5 consultas de negocio</strong>
+  (<code>scripts/consultas_nosql.py</code> y <code>scripts/consultas_complementarias.py</code>), auditadas con <code>scripts/evaluar_eficiencia.py</code>:
+</p>
+<ul>
+  <li><strong>Índices creados:</strong> Índice compuesto <code>{"estado": 1, "fecha_envio": -1}</code> en <code>ordenes_entrega</code>; índice simple <code>{"ruta_id": 1}</code> para acelerar <code>$lookup</code> con <code>rutas</code>; e índice único <code>{"orden_id": 1}</code> en <code>seguimiento</code> (garantiza relación 1:1).</li>
+  <li><strong>Optimización comprobada (<code>explain("executionStats")</code>):</strong> En la Consulta 1 (órdenes entregadas &gt; $100.000), el plan cambió de <code>COLLSCAN</code> (100 documentos examinados) a <code>IXSCAN</code> (<strong>27 documentos examinados</strong>). Además, aplicar proyección y límite redujo el volumen transferido en <strong>−34 %</strong> y <strong>−78 %</strong> de bytes respectivamente.</li>
+  <li><strong>Consultas complejas sobre estructuras anidadas (IE7):</strong> Uso de tuberías <code>$lookup</code>, <code>$unwind</code> con <code>includeArrayIndex</code> y <code>$arrayElemAt</code> sobre el arreglo embebido <code>seguimiento.historial[]</code> para extraer cada hito cronológico y calcular los días efectivos de entrega.</li>
+</ul>
+<pre># Extracto real de extracción con desanidado de estructura embebida (powerbi/extraer_quicktrack.py)
+eventos_seguimiento = pd.DataFrame(db.seguimiento.aggregate([
+    {"$unwind": {"path": "$historial", "includeArrayIndex": "paso"}},
+    {"$project": {
+        "_id": 0, "orden_id": 1, "paso": {"$add": ["$paso", 1]},
+        "estado": "$historial.estado", "fecha": "$historial.fecha"
+    }}
+]))</pre>
+
+<h3 id="sec3-3">3.3 Operaciones CRUD Transaccionales y Control de Calidad (IE5)</h3>
+<p>
+  El módulo <code>scripts/crud_operations.py</code> implementa el ciclo de vida completo coherente con el escenario logístico:
+  <strong>Create</strong> (inserta la orden y genera atómicamente su documento inicial en <code>seguimiento</code> validando duplicidad),
+  <strong>Read</strong> (recupera la orden enriquecida con su historial vía <code>$lookup</code>),
+  <strong>Update</strong> (actualiza <code>estado</code> con <code>$set</code> y agrega el nuevo evento al arreglo <code>historial[]</code> con <code>$push</code>) y
+  <strong>Delete</strong> (eliminación en cascada en <code>valoraciones</code>, <code>seguimiento</code> y <code>ordenes_entrega</code>).
+  Adicionalmente, <code>scripts/validar_datos.py</code> ejecuta <strong>14 controles de integridad</strong> (9 aprobados sin duplicados ni huérfanos, y 5 inconsistencias de origen documentadas para gerencia).
+</p>
+
+<h3 id="sec3-4">3.4 Integración mediante API REST (FastAPI) y Flujo Cloud (IE6, IE10)</h3>
+<p>
+  La capa de integración (<code>api/main.py</code>) expone la base NoSQL mediante <strong>FastAPI + Uvicorn</strong> con documentación interactiva
+  OpenAPI/Swagger (<code>http://127.0.0.1:8000/docs</code>), validación estricta con <code>api/models.py</code> (Pydantic) y trazabilidad en
+  <code>api/middlewares.py</code> (encabezado <code>X-Process-Time</code> y manejador global de excepciones). La suite automatizada
+  <code>scripts/probar_api.py</code> verifica <strong>12 de 12 pruebas exitosas</strong> (incluyendo respuestas HTTP 201, 200, 400, 404 y 422).
+</p>
+<ul>
+  <li><strong>Endpoints transaccionales:</strong> <code>GET /</code>, <code>POST /ordenes</code>, <code>GET /ordenes/{orden_id}</code>, <code>PUT /ordenes/{orden_id}/estado</code> y <code>DELETE /ordenes/{orden_id}</code>.</li>
+  <li><strong>Endpoints analíticos:</strong> <code>GET /analitica/rendimiento-zonas</code> y rutas de explotación analítica para consumo directo por clientes externos.</li>
+  <li><strong>Flujo complementario en la nube (Azure Data Factory):</strong> Se configuró y ejecutó el pipeline <code>pl_cosmos_a_datalake_quicktrack</code> (actividad <em>Copy Data</em> desde Azure Cosmos DB hacia Azure Blob Storage), filtrando los metadatos internos del motor (<code>_rid</code>, <code>_self</code>, <code>_etag</code>, <code>_attachments</code>, <code>_ts</code>) mediante consulta selectiva en origen.</li>
+</ul>
+
+<div class="ev-grid">
+  <div class="figure">
+    <img src="../evidencias/01_etl_carga_json_atlas.png" alt="Evidencia ETL carga Atlas">
+    <div class="caption">Figura 1. Ingesta ETL de las 5 colecciones hacia MongoDB Atlas (cargar_atlas.py).</div>
+  </div>
+  <div class="figure">
+    <img src="../evidencias/02_indices_y_consultas.png" alt="Evidencia índices y consultas">
+    <div class="caption">Figura 2. Creación de índices estratégicos y ejecución de consultas C1–C3.</div>
+  </div>
+  <div class="figure">
+    <img src="../evidencias/03_operaciones_crud.png" alt="Evidencia CRUD">
+    <div class="caption">Figura 3. Ejecución del ciclo CRUD completo (CREATE, READ, UPDATE $push, DELETE).</div>
+  </div>
+  <div class="figure">
+    <img src="../evidencias/04_api_swagger_post_orden.png" alt="Evidencia Swagger POST">
+    <div class="caption">Figura 4. Integración en tiempo real vía FastAPI Swagger UI (POST /ordenes → 201).</div>
+  </div>
+</div>
+
+<h3 id="sec3-5">3.5 Almacenamiento Intermedio, ETL Analítico y Carga en Power BI (IE8–IE12)</h3>
+<p>
+  Para nutrir Power BI sin degradar la operación diaria, se implementaron dos mecanismos complementarios:
+  (1) <strong>Extracción directa con Python</strong> (<code>powerbi/extraer_quicktrack.py</code>), que consulta MongoDB Atlas en vivo y entrega
+  6 DataFrames limpios a Power BI al presionar <em>Actualizar</em> (con respaldo offline en <code>powerbi/csv/</code>); y
+  (2) <strong>Pipeline ETL a modelo estrella</strong> (<code>scripts/etl_analitica.py</code> + <code>scripts/refresh_pipeline.py</code>), que genera
+  tablas dimensionales y de hechos en <code>data/export/</code> validando 100 % de los registros con <code>scripts/validar_etl.py</code>.
+</p>
+
+<!-- ==================== SECCIÓN 4 ==================== -->
+<div class="page-break"></div>
+<h2 id="sec4">4. Transformación de Datos y Modelado Analítico <span class="ie-badge">IE8 · IE9 · IE10 · IE11</span></h2>
+
+<h3 id="sec4-1">4.1 Elección y Justificación de Atributos — Auditoría Empírica RICE</h3>
+<p>
+  Mediante <code>scripts/rice_audit.py</code> se auditó empíricamente la cobertura real de los atributos en las 5 colecciones de QuickTrack
+  aplicando la fórmula <strong>Puntaje = (R × I × C) ÷ E</strong>, con <code>R</code> (Alcance) normalizado de <code>0,0</code> a <code>1,0</code>,
+  <code>I</code> (Impacto) de <code>0,25</code> a <code>3,0</code>, <code>C</code> (Confianza) de <code>0,0</code> a <code>1,0</code> y
+  <code>E</code> (Esfuerzo) de <code>1</code> a <code>5</code>. Regla de decisión: <strong>≥ 1,0 Conservar · 0,5 a 1,0 Evaluar · &lt; 0,5 Descartar</strong>.
+</p>
+<table>
+  <thead>
+    <tr>
+      <th style="width:23%">Colección.Atributo</th>
+      <th style="width:15%">Eje Analítico</th>
+      <th class="c" style="width:5%">R</th>
+      <th class="c" style="width:5%">I</th>
+      <th class="c" style="width:5%">C</th>
+      <th class="c" style="width:5%">E</th>
+      <th class="c" style="width:7%">Score</th>
+      <th class="c" style="width:10%">Decisión</th>
+      <th style="width:25%">Justificación Técnica</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><code>rutas.zona</code></td><td>Táctico / Fin.</td><td class="c">1,0</td><td class="c">3,0</td><td class="c">1,0</td><td class="c">1</td><td class="c"><strong>3,00</strong></td><td class="c"><span class="tag-keep">Conservar</span></td><td>Agrupador geográfico principal de envíos, ingresos y cancelación.</td></tr>
+    <tr><td><code>ordenes_entrega.fecha_envio</code></td><td>Táctico / Fin.</td><td class="c">1,0</td><td class="c">3,0</td><td class="c">1,0</td><td class="c">1</td><td class="c"><strong>3,00</strong></td><td class="c"><span class="tag-keep">Conservar</span></td><td>Eje temporal para series mensuales, trimestrales y anuales.</td></tr>
+    <tr><td><code>ordenes_entrega.total</code></td><td>Financiero</td><td class="c">1,0</td><td class="c">3,0</td><td class="c">1,0</td><td class="c">1</td><td class="c"><strong>3,00</strong></td><td class="c"><span class="tag-keep">Conservar</span></td><td>Métrica monetaria central para Facturación Total y Ticket Promedio.</td></tr>
+    <tr><td><code>ordenes_entrega.estado</code></td><td>Operacional</td><td class="c">1,0</td><td class="c">3,0</td><td class="c">1,0</td><td class="c">1</td><td class="c"><strong>3,00</strong></td><td class="c"><span class="tag-keep">Conservar</span></td><td>Base para Tasa de Entrega, Cancelación y Órdenes Abiertas.</td></tr>
+    <tr><td><code>valoraciones.puntaje</code></td><td>Operacional</td><td class="c">1,0</td><td class="c">3,0</td><td class="c">1,0</td><td class="c">1</td><td class="c"><strong>3,00</strong></td><td class="c"><span class="tag-keep">Conservar</span></td><td>Calificación (1–5) para Satisfacción Promedio y % Críticas (≤ 2).</td></tr>
+    <tr><td><code>ordenes_entrega.medio_pago</code></td><td>Financiero</td><td class="c">1,0</td><td class="c">2,0</td><td class="c">1,0</td><td class="c">1</td><td class="c"><strong>2,00</strong></td><td class="c"><span class="tag-keep">Conservar</span></td><td>Segmenta recaudación por Efectivo, Tarjeta y Transferencia.</td></tr>
+    <tr><td><code>seguimiento.historial[].estado</code></td><td>Operacional</td><td class="c">1,0</td><td class="c">3,0</td><td class="c">0,9</td><td class="c">2</td><td class="c"><strong>1,35</strong></td><td class="c"><span class="tag-keep">Conservar</span></td><td>Arreglo anidado (<code>$unwind</code>); habilita embudo de etapas logísticas.</td></tr>
+    <tr><td><code>seguimiento.historial[].fecha</code></td><td>Operacional</td><td class="c">1,0</td><td class="c">3,0</td><td class="c">0,9</td><td class="c">2</td><td class="c"><strong>1,35</strong></td><td class="c"><span class="tag-keep">Conservar</span></td><td>Permite derivar días efectivos hasta el hito <em>Entregado</em>.</td></tr>
+    <tr><td><code>rutas.ciudad_origen / destino</code></td><td>Táctico</td><td class="c">1,0</td><td class="c">1,0</td><td class="c">1,0</td><td class="c">1</td><td class="c"><strong>1,00</strong></td><td class="c"><span class="tag-keep">Conservar</span></td><td>Identifica destinos críticos (Puerto Montt 38,9 %, Arica 37,5 %).</td></tr>
+    <tr><td><code>rutas.distancia_km</code></td><td>Táctico</td><td class="c">1,0</td><td class="c">2,0</td><td class="c">0,9</td><td class="c">2</td><td class="c"><strong>0,90</strong></td><td class="c"><span class="tag-eval">Evaluar</span></td><td>Incluida en modelo para correlacionar extensión de ruta con cancelación.</td></tr>
+    <tr><td><code>clientes.pais</code></td><td>Táctico</td><td class="c">1,0</td><td class="c">1,0</td><td class="c">0,8</td><td class="c">1</td><td class="c"><strong>0,80</strong></td><td class="c"><span class="tag-eval">Evaluar</span></td><td>Segmentación geográfica complementaria en dimensión clientes.</td></tr>
+    <tr><td><code>seguimiento.estado_actual</code></td><td>Operacional</td><td class="c">1,0</td><td class="c">1,0</td><td class="c">0,7</td><td class="c">1</td><td class="c"><strong>0,70</strong></td><td class="c"><span class="tag-eval">Evaluar</span></td><td>Menor confianza (C=0,7) por 82 % desfase; se conserva para auditoría.</td></tr>
+    <tr><td><code>clientes.fecha_registro</code></td><td>Financiero</td><td class="c">1,0</td><td class="c">0,5</td><td class="c">0,8</td><td class="c">2</td><td class="c"><strong>0,20</strong></td><td class="c"><span class="tag-drop">Descartar</span></td><td>Dato administrativo de alta sin impacto en facturación por zona.</td></tr>
+    <tr><td><code>valoraciones.comentario</code></td><td>Operacional</td><td class="c">1,0</td><td class="c">0,5</td><td class="c">0,8</td><td class="c">2</td><td class="c"><strong>0,20</strong></td><td class="c"><span class="tag-drop">Descartar*</span></td><td>Texto no sumable en DAX; se derivó flag booleano <code>con_retraso</code>.</td></tr>
+    <tr><td><code>clientes.correo / nombre</code></td><td>Táctico</td><td class="c">1,0</td><td class="c">0,25</td><td class="c">1,0</td><td class="c">2</td><td class="c"><strong>0,12</strong></td><td class="c"><span class="tag-drop">Descartar</span></td><td>Datos personales identificables (PII) excluidos del modelo analítico.</td></tr>
+  </tbody>
+</table>
+
+<h3 id="sec4-2">4.2 Documentación de Transformaciones Aplicadas <span class="ie-badge">IE8</span></h3>
+<table>
+  <thead>
+    <tr>
+      <th style="width:19%">Categoría</th>
+      <th style="width:41%">Transformación Aplicada en Código</th>
+      <th style="width:40%">Pertinencia respecto a los Objetivos de Negocio</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Estructurales</strong></td>
+      <td>Desanidado del arreglo <code>seguimiento.historial[]</code> mediante <code>$unwind</code> hacia tabla plana <code>eventos_seguimiento</code> (302 filas); cruces <code>$lookup</code> de 5 colecciones; proyección selectiva <code>$project</code> y filtrado de metadatos de Cosmos DB (<code>_rid</code>, <code>_ts</code>, <code>_etag</code>).</td>
+      <td>Elimina jerarquías JSON incompatibles con Power BI y permite construir el embudo real de cumplimiento (100 → 100 → 69 → 33 órdenes).</td>
+    </tr>
+    <tr>
+      <td><strong>Semánticas</strong></td>
+      <td>Normalización de llave foránea <code>"cli_99" → cliente_num_id: 99</code>; creación de flags analíticos <code>estado_coherente</code> (<code>ordenes.estado == seguimiento.estado_actual</code>), <code>critica</code> (<code>puntaje ≤ 2</code>), <code>con_retraso</code> (<code>comentario == "Tuvo retraso"</code>) y métrica derivada <code>dias_entrega</code>.</td>
+      <td>Resuelve el quiebre referencial de origen, cuantifica la brecha de calidad de datos (82 % desfase) y traduce reclamos de texto en KPIs numéricos.</td>
+    </tr>
+    <tr>
+      <td><strong>De Formato</strong></td>
+      <td>Conversión de <code>fecha_envio</code>, <code>primer_evento</code> y <code>fecha_ultimo_evento</code> a <code>datetime64</code> (ISO-8601); tipificación monetaria <code>float64</code> en <code>total</code>; saneamiento <code>strip()</code> en categorías y exportación <code>UTF-8-SIG</code> (y <code>infer_string = False</code> para compatibilidad pandas/Power BI).</td>
+      <td>Habilita jerarquías de tiempo (Año/Trimestre/Mes), evita duplicidad de categorías en <code>$group</code> y garantiza tildes correctos en etiquetas de Power BI.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="sec4-3">4.3 Modelo Tabular y Cálculos Intermedios DAX <span class="ie-badge">IE11</span></h3>
+<p>
+  Tras las transformaciones, el modelo analítico en Power BI (<code>powerbi/mongoBD_ev2.SemanticModel</code>) articula <strong>6 tablas relacionadas</strong>
+  (<code>ordenes</code> al centro vinculada con <code>clientes</code> 1:*, <code>rutas</code> *:1, <code>seguimiento</code> 1:1,
+  <code>valoraciones</code> 1:1 con filtro cruzado bidireccional y <code>eventos_seguimiento</code> 1:*) y <strong>17 medidas DAX</strong> organizadas
+  en 4 carpetas (<em>Operación</em>, <em>Ventas</em>, <em>Satisfacción</em> y <em>Calidad de datos</em>).
+</p>
+<div class="figure">
+  <img src="../diagramas/modelo_datos_estrella.png" alt="Modelo de datos analítico QuickTrack">
+  <div class="caption">Figura 5. Modelo tabular analítico derivado de las 5 colecciones NoSQL de QuickTrack (docs/diagramas/modelo_datos_estrella.png).</div>
+</div>
+<table>
+  <thead>
+    <tr>
+      <th style="width:22%">KPI Clave (IE11)</th>
+      <th style="width:40%">Fórmula DAX Implementada (<code>medidas_quicktrack.tmdl</code>)</th>
+      <th class="c" style="width:14%">Valor Global</th>
+      <th style="width:24%">Utilidad para el Negocio</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>1. Ingresos Totales / Ticket Promedio</strong></td><td><code>SUM(ordenes[total])</code><br><code>AVERAGE(ordenes[total])</code></td><td class="c"><strong>$10.939.613</strong><br>$109.396</td><td>Mide facturación acumulada y rentabilidad media por despacho y medio de pago.</td></tr>
+    <tr><td><strong>2. Volumen y Tasa de Entrega</strong></td><td><code>COUNTROWS(ordenes)</code><br><code>DIVIDE(CALCULATE(COUNTROWS(ordenes), ordenes[estado]="Entregado"), COUNTROWS(ordenes))</code></td><td class="c"><strong>100 órdenes</strong><br>27,0 %</td><td>Controla carga operativa y efectividad real de entregas cerradas por zona.</td></tr>
+    <tr><td><strong>3. Tasa de Cancelación</strong></td><td><code>DIVIDE(CALCULATE(COUNTROWS(ordenes), ordenes[estado]="Cancelado"), COUNTROWS(ordenes))</code></td><td class="c"><strong>23,0 %</strong><br>(Centro 47,1 %)</td><td>Alerta temprana de quiebre logístico en zonas y destinos de alto riesgo.</td></tr>
+    <tr><td><strong>4. Satisfacción y Coherencia</strong></td><td><code>AVERAGE(valoraciones[puntaje])</code><br><code>DIVIDE(CALCULATE(COUNTROWS(ordenes), ordenes[estado_coherente]=TRUE()), COUNTROWS(ordenes))</code></td><td class="c"><strong>3,07 / 5,00</strong><br>18,0 % coh.</td><td>Vincula experiencia percibida del cliente con la salud operativa de los datos.</td></tr>
+  </tbody>
+</table>
+
+<!-- ==================== SECCIÓN 5 ==================== -->
+<div class="page-break"></div>
+<h2 id="sec5">5. Diseño del Dashboard en Power BI <span class="ie-badge">IE9 · IE12 · IE13 · IE14</span></h2>
+
+<h3 id="sec5-1">5.1 Justificación de Power BI como Herramienta de Visualización <span class="ie-badge">IE9</span></h3>
+<p>
+  Se seleccionó <strong>Microsoft Power BI Desktop</strong> como plataforma de Inteligencia de Negocios en base a
+  <strong>cuatro características técnicas y funcionales</strong> directamente alineadas con las necesidades de QuickTrack:
+</p>
+<ol>
+  <li><strong>Conectividad multi-origen nativa e integración con Python/Cloud:</strong> Permite ejecutar directamente <code>powerbi/extraer_quicktrack.py</code> sobre MongoDB Atlas, consumir archivos CSV/JSON desde Azure Blob Storage o conectar endpoints REST de FastAPI sin alterar la base productiva.</li>
+  <li><strong>Motor de transformación Power Query (M) y parametrización:</strong> Posibilita parametrizar la ruta del repositorio (<code>RutaProyecto</code>), tipificar columnas y mantener trazabilidad reproducible de cada paso de carga.</li>
+  <li><strong>Modelado analítico avanzado con lenguaje DAX y formato <code>.pbip</code> (TMDL):</strong> Soporta relaciones 1:*, 1:1 y filtros cruzados bidireccionales junto a 17 medidas dinámicas versionables en Git como texto plano (<code>medidas_quicktrack.tmdl</code>).</li>
+  <li><strong>Interactividad visual y actualización dinámica/automatizada:</strong> Incorpora segmentadores sincronizados (zona, año, estado, medio de pago), formato condicional de alertas y refresco en vivo mediante el botón <em>Actualizar</em> o publicación programada en Power BI Service.</li>
+</ol>
+
+<h3 id="sec5-2">5.2 Estructura del Dashboard (4 Páginas) y Espacios de Captura <span class="ie-badge">IE12</span></h3>
+<p>
+  El tablero real (<code>powerbi/mongoBD_ev2.pbip</code>) aplica jerarquía visual en <strong>4 páginas temáticas</strong> con tema corporativo
+  propio (<code>powerbi/tema_quicktrack.json</code>), tarjetas KPI en la banda superior, gráficos analíticos en el cuerpo y segmentadores interactivos.
+</p>
+
+<div class="pbi-placeholder">
+  <div class="ph-title">[INSERTAR CAPTURA 1 — Página 1: Resumen Ejecutivo (Power BI Desktop)]</div>
+  <p class="ph-desc">Abrir <code>powerbi/mongoBD_ev2.pbip</code> → Página 1 (Tarjetas: Total órdenes 100, Ingresos $10.939.613, Tasa entrega 27,0 %, Tasa cancelación 23,0 %, Puntaje 3,07 + Barras por zona y evolución mensual).</p>
+</div>
+
+<div class="pbi-placeholder">
+  <div class="ph-title">[INSERTAR CAPTURA 2 — Página 2: Zonas y Rutas (Power BI Desktop)]</div>
+  <p class="ph-desc">Barras de Tasa de cancelación por zona (Centro 47,1 % liderando), Matriz de zonas con formato condicional, Cancelación por ciudad destino y Gráfico de dispersión (Distancia km vs. Cancelación).</p>
+</div>
+
+<div class="pbi-placeholder">
+  <div class="ph-title">[INSERTAR CAPTURA 3 — Página 3: Satisfacción del Cliente (Power BI Desktop)]</div>
+  <p class="ph-desc">Tarjetas (Puntaje 3,07, % Satisfechos 45,0 %, % Críticas 37,0 %), Distribución de puntajes 1–5, Barras de comentarios y Comparativa de Puntaje vs. % Reclamos por retraso por zona.</p>
+</div>
+
+<div class="pbi-placeholder">
+  <div class="ph-title">[INSERTAR CAPTURA 4 — Página 4: Cumplimiento y Calidad de Datos (Power BI Desktop)]</div>
+  <p class="ph-desc">Embudo de eventos de seguimiento (100 → 100 → 69 → 33), Tarjetas (6,0 días entrega, 18,0 % coherencia, 82 inconsistentes), Columnas apiladas de estado vs. seguimiento y Cancelación por medio de pago.</p>
+</div>
+
+<h3 id="sec5-3">5.3 Justificación Analítica del 100 % de las Visualizaciones <span class="ie-badge">IE13</span></h3>
+<table>
+  <thead>
+    <tr>
+      <th style="width:14%">Página</th>
+      <th style="width:22%">Visualización</th>
+      <th style="width:22%">Variables / Tipo de Dato</th>
+      <th style="width:42%">Justificación Analítica y Área Funcional</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Pág. 1, 3 y 4</td><td><strong>Tarjetas de KPI</strong> (Ejecutivos, Satisfacción, Calidad)</td><td>Numéricos escalares y % (<code>SUM</code>, <code>AVERAGE</code>, <code>DIVIDE</code>)</td><td>Lectura inmediata del estado global en &lt; 5 segundos antes de aplicar filtros; orientadas a <strong>Gerencia General</strong>.</td></tr>
+    <tr><td>Pág. 1 y 2</td><td><strong>Gráfico de Barras Agrupadas</strong> (Zonas y Destinos)</td><td>Categórico (<code>zona</code>, <code>ciudad_destino</code>) vs. Cuantitativo (<code>% cancelación</code>, <code>ingresos</code>)</td><td>Permite comparar magnitudes discretas ordenadas de mayor a menor e identificar de inmediato a <strong>Centro (47,1 %)</strong> y <strong>Puerto Montt (38,9 %)</strong>; área <strong>Operaciones</strong>.</td></tr>
+    <tr><td>Pág. 2</td><td><strong>Matriz con Formato Condicional</strong></td><td>Filas: <code>zona</code>; Valores: 6 KPIs cruzados</td><td>Consolida volumen, cancelación, puntaje, retrasos, distancia e ingresos en una sola vista auditable con semáforo verde→rojo; <strong>Mandos Medios</strong>.</td></tr>
+    <tr><td>Pág. 2</td><td><strong>Gráfico de Dispersión</strong> (Distancia vs. Cancelación)</td><td>Dos variables continuas (X: <code>km</code>, Y: <code>%</code>) + tamaño (<code>órdenes</code>)</td><td>Evidencia visualmente la correlación entre rutas más largas (Centro 1.553 km) y mayores cancelaciones; <strong>Planificación de Rutas</strong>.</td></tr>
+    <tr><td>Pág. 3</td><td><strong>Columnas (Puntajes 1–5) y Barras (Comentarios)</strong></td><td>Ordinal discreto (<code>puntaje</code>) y categórico (<code>comentario</code>)</td><td>Muestra la polarización de notas (37 % críticas ≤ 2) y la frecuencia de causas raíz (<em>Tuvo retraso</em>, <em>Producto en mal estado</em>); <strong>Atención al Cliente</strong>.</td></tr>
+    <tr><td>Pág. 4</td><td><strong>Gráfico de Embudo</strong> (Etapas de Seguimiento)</td><td>Secuencia ordenada de etapas (<code>eventos_seguimiento[estado]</code>)</td><td>Representa la progresión y caída entre etapas del proceso logístico (100 → 100 → 69 → 33 entregadas); <strong>Supervisión Logística</strong>.</td></tr>
+    <tr><td>Pág. 4</td><td><strong>Columnas Apiladas</strong> (Estado Orden vs. Seguimiento)</td><td>Dos dimensiones categóricas cruzadas</td><td>Hace visible la desincronización de estados entre colecciones (82 órdenes inconsistentes) para auditoría técnica; <strong>TI / Calidad de Datos</strong>.</td></tr>
+    <tr><td>Pág. 4</td><td><strong>Barras por Medio de Pago</strong></td><td>Categórico (<code>medio_pago</code>) vs. <code>% cancelación</code> / <code>ingresos</code></td><td>Muestra que <strong>Transferencia</strong> presenta la mayor tasa de cancelación (31,2 % vs. 17,6 % en Efectivo); <strong>Gerencia Comercial</strong>.</td></tr>
+  </tbody>
+</table>
+
+<h3 id="sec5-4">5.4 Reportes Automatizados y Actualización en Tiempo Real <span class="ie-badge">IE14</span></h3>
+<p>
+  La actualización dinámica se demuestra de dos formas complementarias:
+</p>
+<ul>
+  <li><strong>Refresco en tiempo real (Demo en vivo <code>docs/DEMO_SWAGGER_POWERBI.md</code>):</strong> Al crear o actualizar órdenes vía <code>POST /ordenes</code> y <code>PUT /ordenes/{id}/estado</code> en Swagger UI, MongoDB Atlas persiste los cambios al instante. Al presionar <strong>Actualizar</strong> en Power BI Desktop, <code>extraer_quicktrack.py</code> re-ejecuta las agregaciones contra Atlas y recalcula automáticamente las 17 medidas DAX (ej. simulando 7 cancelaciones en Sur, la zona sube a 50,0 % y supera a Centro como foco crítico).</li>
+  <li><strong>Automatización programada:</strong> El orquestador <code>scripts/refresh_pipeline.py</code> y el flujo CI/CD <code>.github/workflows/refresh_analytics.yml</code> permiten programar refrescos periódicos (cron) del pipeline ETL, auditoría RICE y exportación de datasets limpios dejando trazabilidad en <code>data/export/ultimo_refresh.json</code>.</li>
+</ul>
+
+<!-- ==================== SECCIÓN 6 ==================== -->
+<div class="page-break"></div>
+<h2 id="sec6">6. Diagrama de Arquitectura del Flujo de Datos <span class="ie-badge">IE3 · IE6 · IE7 · IE9 · IE10 · IE11</span></h2>
+<p>
+  El siguiente diagrama representa las cinco capas del flujo de datos de punta a punta de QuickTrack, destacando explícitamente las
+  tecnologías, protocolos y scripts implementados en el repositorio:
+</p>
+
+<div class="figure" style="margin-top:6px;">
+  <svg viewBox="0 0 820 265" width="100%" xmlns="http://www.w3.org/2000/svg" style="border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;">
+    <defs>
+      <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f4c5c"/>
+      </marker>
+    </defs>
+    <!-- Capa 1 -->
+    <rect x="14" y="22" width="144" height="170" rx="8" fill="#0b2538"/>
+    <text x="86" y="42" fill="#38bdf8" font-size="9.5" font-weight="700" text-anchor="middle">1. FUENTE NoSQL</text>
+    <text x="86" y="62" fill="#ffffff" font-size="10.5" font-weight="700" text-anchor="middle">MongoDB Atlas</text>
+    <text x="86" y="77" fill="#cbd5e1" font-size="8.2" text-anchor="middle">quicktrack_db (M0 · 3 nodos)</text>
+    <line x1="26" y1="88" x2="146" y2="88" stroke="#334155"/>
+    <text x="26" y="104" fill="#e2e8f0" font-size="8.3">• ordenes_entrega (100)</text>
+    <text x="26" y="118" fill="#e2e8f0" font-size="8.3">• rutas (100)</text>
+    <text x="26" y="132" fill="#e2e8f0" font-size="8.3">• clientes (100)</text>
+    <text x="26" y="146" fill="#7dd3fc" font-size="8.3">• seguimiento (historial[])</text>
+    <text x="26" y="160" fill="#e2e8f0" font-size="8.3">• valoraciones (100)</text>
+    <text x="86" y="180" fill="#94a3b8" font-size="7.5" text-anchor="middle">3 Índices + $jsonSchema</text>
+
+    <!-- Flecha 1->2 -->
+    <line x1="158" y1="107" x2="180" y2="107" stroke="#0f4c5c" stroke-width="2" marker-end="url(#arr)"/>
+
+    <!-- Capa 2 -->
+    <rect x="184" y="22" width="148" height="170" rx="8" fill="#0f4c5c"/>
+    <text x="258" y="42" fill="#bae6fd" font-size="9.5" font-weight="700" text-anchor="middle">2. EXTRACCIÓN Y API</text>
+    <text x="258" y="62" fill="#ffffff" font-size="10.2" font-weight="700" text-anchor="middle">PyMongo &amp; FastAPI</text>
+    <text x="258" y="77" fill="#e0f2fe" font-size="8.2" text-anchor="middle">TLS certifi · Uvicorn :8000</text>
+    <line x1="196" y1="88" x2="320" y2="88" stroke="#16697a"/>
+    <text x="196" y="104" fill="#f8fafc" font-size="8.2">• api/main.py (CRUD + BI)</text>
+    <text x="196" y="118" fill="#f8fafc" font-size="8.2">• Pydantic + Middleware</text>
+    <text x="196" y="132" fill="#f8fafc" font-size="8.2">• $lookup + $unwind</text>
+    <text x="196" y="146" fill="#f8fafc" font-size="8.2">• extraer_quicktrack.py</text>
+    <text x="196" y="160" fill="#f8fafc" font-size="8.2">• etl_analitica.py</text>
+    <text x="258" y="180" fill="#bae6fd" font-size="7.5" text-anchor="middle">Swagger UI + 12/12 tests</text>
+
+    <!-- Flecha 2->3 -->
+    <line x1="332" y1="107" x2="354" y2="107" stroke="#0f4c5c" stroke-width="2" marker-end="url(#arr)"/>
+
+    <!-- Capa 3 -->
+    <rect x="358" y="22" width="148" height="170" rx="8" fill="#16697a"/>
+    <text x="432" y="42" fill="#fef08a" font-size="9.5" font-weight="700" text-anchor="middle">3. TRANSFORMACIÓN</text>
+    <text x="432" y="62" fill="#ffffff" font-size="10.2" font-weight="700" text-anchor="middle">Pandas + RICE</text>
+    <text x="432" y="77" fill="#e0f2fe" font-size="8.2" text-anchor="middle">Limpieza y Reglas Negocio</text>
+    <line x1="370" y1="88" x2="494" y2="88" stroke="#0f4c5c"/>
+    <text x="370" y="104" fill="#f8fafc" font-size="8.2">• Auditoría RICE empírica</text>
+    <text x="370" y="118" fill="#f8fafc" font-size="8.2">• Descarte PII / ruido</text>
+    <text x="370" y="132" fill="#f8fafc" font-size="8.2">• Desanidado historial[]</text>
+    <text x="370" y="146" fill="#f8fafc" font-size="8.2">• Tipado ISO y float64</text>
+    <text x="370" y="160" fill="#f8fafc" font-size="8.2">• Flags coherencia/retraso</text>
+    <text x="432" y="180" fill="#fef08a" font-size="7.5" text-anchor="middle">validar_datos.py (14 reglas)</text>
+
+    <!-- Flecha 3->4 -->
+    <line x1="506" y1="107" x2="528" y2="107" stroke="#0f4c5c" stroke-width="2" marker-end="url(#arr)"/>
+
+    <!-- Capa 4 -->
+    <rect x="532" y="22" width="128" height="170" rx="8" fill="#ffffff" stroke="#0f4c5c" stroke-width="1.5"/>
+    <text x="596" y="42" fill="#0f4c5c" font-size="9.2" font-weight="700" text-anchor="middle">4. MODELO / STAGE</text>
+    <text x="596" y="62" fill="#0b2538" font-size="10" font-weight="700" text-anchor="middle">6 Tablas Planas</text>
+    <text x="596" y="77" fill="#475569" font-size="8" text-anchor="middle">En vivo + CSV respaldo</text>
+    <line x1="542" y1="88" x2="650" y2="88" stroke="#cbd5e1"/>
+    <text x="542" y="104" fill="#1e293b" font-size="8.2">• ordenes (100)</text>
+    <text x="542" y="118" fill="#1e293b" font-size="8.2">• rutas (100)</text>
+    <text x="542" y="132" fill="#1e293b" font-size="8.2">• clientes (100)</text>
+    <text x="542" y="146" fill="#1e293b" font-size="8.2">• seguimiento (100)</text>
+    <text x="542" y="160" fill="#1e293b" font-size="8.2">• eventos_seg (302)</text>
+    <text x="542" y="174" fill="#1e293b" font-size="8.2">• valoraciones (100)</text>
+
+    <!-- Flecha 4->5 -->
+    <line x1="660" y1="107" x2="682" y2="107" stroke="#0f4c5c" stroke-width="2" marker-end="url(#arr)"/>
+
+    <!-- Capa 5 -->
+    <rect x="686" y="22" width="120" height="170" rx="8" fill="#f59e0b"/>
+    <text x="746" y="42" fill="#0b2538" font-size="9.2" font-weight="800" text-anchor="middle">5. VISUALIZACIÓN</text>
+    <text x="746" y="62" fill="#0b2538" font-size="10.5" font-weight="800" text-anchor="middle">Power BI</text>
+    <text x="746" y="77" fill="#451a03" font-size="8" text-anchor="middle">mongoBD_ev2.pbip</text>
+    <line x1="696" y1="88" x2="796" y2="88" stroke="#d97706"/>
+    <text x="696" y="105" fill="#0b2538" font-size="8.2" font-weight="600">• 17 Medidas DAX</text>
+    <text x="696" y="120" fill="#0b2538" font-size="8.2" font-weight="600">• 4 Páginas BI</text>
+    <text x="696" y="135" fill="#0b2538" font-size="8.2" font-weight="600">• Filtros cruzados</text>
+    <text x="696" y="150" fill="#0b2538" font-size="8.2" font-weight="600">• Botón Actualizar</text>
+    <text x="696" y="165" fill="#0b2538" font-size="8.2" font-weight="600">• Decisiones SLA</text>
+
+    <!-- Banda inferior Cloud / Automatización -->
+    <rect x="14" y="206" width="792" height="44" rx="6" fill="#e0f2fe" stroke="#7dd3fc"/>
+    <text x="410" y="224" fill="#0369a1" font-size="8.8" font-weight="700" text-anchor="middle">CAPA DE RESPALDO CLOUD Y AUTOMATIZACIÓN</text>
+    <text x="410" y="240" fill="#0f172a" font-size="8.2" text-anchor="middle">Azure Cosmos DB → Azure Data Factory (pl_cosmos_a_datalake_quicktrack, filtro _rid/_ts) → Azure Blob Storage  |  GitHub Actions (refresh_analytics.yml)</text>
+  </svg>
+  <div class="caption">Figura 6. Diagrama de arquitectura del flujo de datos completo de QuickTrack (versión complementaria en docs/diagramas/arquitectura_flujo_datos.png).</div>
+</div>
+
+<!-- ==================== SECCIÓN 7 ==================== -->
+<h2 id="sec7">7. Análisis de Resultados y Reflexión <span class="ie-badge">IE2 · IE13 · IE14</span></h2>
+
+<h3>7.1 Interpretación de Hallazgos Clave del Análisis</h3>
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="k-label">Facturación Total</div>
+    <div class="k-val">$10.939.613</div>
+    <div class="k-sub">Ticket promedio: $109.396 (100 órdenes)</div>
+  </div>
+  <div class="kpi-card alert">
+    <div class="k-label">Zona Crítica: Centro</div>
+    <div class="k-val">47,1 %</div>
+    <div class="k-sub">Cancelación (2× promedio 23 %) · Nota 2,71</div>
+  </div>
+  <div class="kpi-card">
+    <div class="k-label">Satisfacción Global</div>
+    <div class="k-val">3,07 / 5,00</div>
+    <div class="k-sub">45 % satisfechos · 37 % críticas (≤ 2)</div>
+  </div>
+  <div class="kpi-card alert">
+    <div class="k-label">Coherencia de Estados</div>
+    <div class="k-val">18,0 %</div>
+    <div class="k-sub">82 de 100 órdenes desincronizadas</div>
+  </div>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>Zona Logística</th>
+      <th class="num">Órdenes</th>
+      <th class="num">Tasa Entrega</th>
+      <th class="num">Tasa Cancelación</th>
+      <th class="num">Puntaje Prom.</th>
+      <th class="num">% Críticas (≤2)</th>
+      <th class="num">% Reclamo Retraso</th>
+      <th class="num">Dist. Prom. (km)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Centro (Crítica)</strong></td><td class="num">17</td><td class="num">29,4 %</td><td class="num"><strong>47,1 %</strong></td><td class="num"><strong>2,71</strong></td><td class="num">47,1 %</td><td class="num">17,6 %</td><td class="num"><strong>1.553</strong></td></tr>
+    <tr><td><strong>Norte</strong></td><td class="num">22</td><td class="num">18,2 %</td><td class="num">36,4 %</td><td class="num">3,00</td><td class="num">36,4 %</td><td class="num">13,6 %</td><td class="num">870</td></tr>
+    <tr><td><strong>Sur</strong></td><td class="num">13</td><td class="num"><strong>15,4 %</strong></td><td class="num">23,1 %</td><td class="num">3,00</td><td class="num">46,2 %</td><td class="num">15,4 %</td><td class="num">894</td></tr>
+    <tr><td><strong>Poniente</strong></td><td class="num">22</td><td class="num"><strong>40,9 %</strong></td><td class="num">9,1 %</td><td class="num">3,14</td><td class="num">31,8 %</td><td class="num">4,5 %</td><td class="num">1.415</td></tr>
+    <tr><td><strong>Oriente</strong></td><td class="num"><strong>26</strong></td><td class="num">26,9 %</td><td class="num"><strong>7,7 %</strong></td><td class="num"><strong>3,35</strong></td><td class="num">30,8 %</td><td class="num">19,2 %</td><td class="num">986</td></tr>
+    <tr style="background:#e0f2fe;font-weight:700;"><td>Total / Global</td><td class="num">100</td><td class="num">27,0 %</td><td class="num">23,0 %</td><td class="num">3,07</td><td class="num">37,0 %</td><td class="num">14,0 %</td><td class="num">1.145</td></tr>
+  </tbody>
+</table>
+
+<h3>7.2 Valor de Negocio Generado y Plan de Acción Recomendado</h3>
+<ul>
+  <li><strong>Reestructuración de Zona Centro y destinos críticos:</strong> Centro combina las rutas más extensas (1.553 km), la mayor cancelación (47,1 %) y la menor nota (2,71/5); a nivel de ciudad, <strong>Puerto Montt (38,9 %)</strong> y <strong>Arica (37,5 %)</strong> concentran los quiebres, frente a La Serena (0 %). Se recomienda segmentar tramos largos mediante centros de transferencia intermedios.</li>
+  <li><strong>Gestión de medios de pago:</strong> Las órdenes pagadas con <strong>Transferencia</strong> exhiben 31,2 % de cancelación (frente a 20,6 % en Tarjeta y 17,6 % en Efectivo), lo que sugiere implementar validación automática de abono antes del despacho para reducir pérdidas operativas.</li>
+  <li><strong>Gobernanza de datos e incorporación de SLA:</strong> El hallazgo más valioso para TI es que solo el <strong>18 %</strong> de las órdenes coincide en estado con <code>seguimiento.estado_actual</code> y existen 23 órdenes canceladas con valoración. Además, las 33 entregas registradas marcan exactamente <strong>6,0 días</strong>, por lo que incorporar un campo <code>fecha_comprometida_sla</code> y actualizaciones transaccionales atómicas vía API permitirá medir cumplimiento de plazos real.</li>
+</ul>
+
+<h3>7.3 Reflexión sobre el Aporte de la Visualización a la Toma de Decisiones</h3>
+<div class="callout warn">
+  <strong>Nota para el equipo (Política de IA Duoc UC):</strong> De acuerdo con la pauta EFT, las conclusiones y reflexiones deben reflejar el
+  criterio propio del equipo. Revisen y ajusten el siguiente borrador con sus palabras antes de subir la versión final a AVA.
+</div>
+<p>
+  El tránsito desde documentos JSON aislados en MongoDB Atlas hasta un tablero interactivo en Power BI demostró que almacenar datos en una base
+  NoSQL solo genera valor estratégico cuando existe una capa de depuración y visualización que los vuelve comprensibles para quienes deciden.
+  En QuickTrack, mirar colecciones crudas ocultaba dos problemas críticos que saltaron a la vista de inmediato al graficar: la vulnerabilidad
+  operativa de la Zona Centro y el 82 % de desincronización entre el estado de la orden y su seguimiento. Integrar la API FastAPI con el
+  refresco en vivo de Power BI permite pasar de reportes estáticos tardíos a un monitoreo operativo accionable, reduciendo incertidumbre al
+  reasignar flota, negociar canales de pago y corregir fallas de calidad de datos.
+</p>
+
+<!-- ==================== ANEXO ==================== -->
+<h2 id="sec8">Anexo: Declaración de Uso de Inteligencia Artificial y Distribución del Equipo</h2>
+<p>
+  <strong>Declaración de Uso de IA (conforme a <a href="https://bibliotecas.duoc.cl/ia">https://bibliotecas.duoc.cl/ia</a>):</strong>
+  Durante el desarrollo del proyecto se utilizaron herramientas de inteligencia artificial generativa (<strong>Google Gemini</strong> y
+  <strong>Antigravity</strong>) exclusivamente como apoyo para estructuración de scripts auxiliares en Python, revisión de sintaxis DAX/M,
+  diagramación técnica y corrección de estilo del documento. Todas las decisiones arquitectónicas, pruebas en MongoDB Atlas, ejecución de
+  consultas, construcción del modelo en Power BI, interpretación de resultados y defensa oral fueron revisadas, validadas y ejecutadas por el equipo.
+</p>
+<table>
+  <thead>
+    <tr>
+      <th style="width:20%">Integrante</th>
+      <th style="width:45%">Participación Directa en el Proyecto (IE4–IE7)</th>
+      <th style="width:35%">KPI Principal para Defensa Oral (IE15)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Martín Papic</strong></td><td>Arquitectura NoSQL, auditoría empírica RICE (<code>rice_audit.py</code>), pipeline ETL analítico (<code>etl_analitica.py</code>), automatización y consolidación EFT (rama <code>martin</code>).</td><td><strong>Ingresos Totales y Ticket Promedio</strong> ($10.939.613 / $109.396; mix zonal y medios de pago).</td></tr>
+    <tr><td><strong>Felipe Ángel</strong></td><td>Dashboard Power BI (<code>mongoBD_ev2.pbip</code>, 4 páginas, 17 medidas DAX), extracción directa Atlas→BI (<code>extraer_quicktrack.py</code>), eficiencia <code>explain()</code> y validación de calidad.</td><td><strong>Tasa de Cancelación por Zona</strong> (23,0 % global; Centro 47,1 % vs. Oriente 7,7 %; demo en vivo Sur).</td></tr>
+    <tr><td><strong>Franco Seguel</strong></td><td>Despliegue MongoDB Atlas (<code>cargar_atlas.py</code>, índices, RBAC, <code>$jsonSchema</code>), CRUD transaccional (<code>crud_operations.py</code>), API FastAPI (<code>api/main.py</code>) y pipeline Azure Data Factory.</td><td><strong>Tasa de Entrega y Coherencia Operativa</strong> (27,0 % entrega; 18,0 % coherencia / 82 desfases; embudo 100→33).</td></tr>
+  </tbody>
+</table>
+
+</body>
+</html>

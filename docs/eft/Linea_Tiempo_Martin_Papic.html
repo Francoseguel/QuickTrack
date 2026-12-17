@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Línea de Tiempo EFT — Martín Papic (QuickTrack)</title>
+<style>
+  @page { size: letter landscape; margin: 10mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0; padding: 0;
+    color: #0f172a;
+    background: #ffffff;
+  }
+  .slide {
+    width: 100%;
+    height: 195mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .header {
+    background: linear-gradient(120deg, #0b2538 0%, #0f4c5c 65%, #16697a 100%);
+    color: #ffffff;
+    padding: 14px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .header h1 { margin: 0; font-size: 16.5pt; letter-spacing: -0.3px; }
+  .header .sub { font-size: 8.8pt; color: #bae6fd; margin-top: 3px; }
+  .student-pill {
+    background: rgba(56, 189, 248, 0.22);
+    border: 1.5px solid #38bdf8;
+    border-radius: 8px;
+    padding: 8px 14px;
+    text-align: right;
+  }
+  .student-pill .name { font-size: 12pt; font-weight: 800; color: #ffffff; }
+  .student-pill .role { font-size: 8pt; color: #e0f2fe; margin-top: 2px; }
+
+  .timeline-area {
+    padding: 14px 18px 8px 18px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .track {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+    align-items: stretch;
+  }
+  .track::before {
+    content: "";
+    position: absolute;
+    top: 20px;
+    left: 28px;
+    right: 28px;
+    height: 4px;
+    background: linear-gradient(90deg, #0f4c5c, #0284c7, #f59e0b);
+    z-index: 0;
+  }
+  .step {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .dot {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: #0f4c5c;
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 11pt;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid #ffffff;
+    box-shadow: 0 2px 6px rgba(15, 76, 92, 0.28);
+    margin-bottom: 8px;
+  }
+  .step.mine .dot {
+    background: #f59e0b;
+    color: #0b2538;
+    box-shadow: 0 0 0 3px #fde68a;
+  }
+  .card {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-top: 3.5px solid #0f4c5c;
+    border-radius: 8px;
+    padding: 9px 9px 10px 9px;
+    width: 100%;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .step.mine .card {
+    background: #fffbeb;
+    border-color: #fcd34d;
+    border-top-color: #d97706;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 6.8pt;
+    font-weight: 800;
+    text-transform: uppercase;
+    padding: 1.5px 6px;
+    border-radius: 999px;
+    margin-bottom: 5px;
+    background: #e0f2fe;
+    color: #0369a1;
+    align-self: flex-start;
+  }
+  .step.mine .tag { background: #fef08a; color: #92400e; }
+  .card h3 { margin: 0 0 5px 0; font-size: 9pt; color: #0b2538; line-height: 1.25; }
+  .card ul { margin: 0; padding-left: 13px; font-size: 7.7pt; line-height: 1.35; color: #334155; }
+  .card li { margin-bottom: 3px; }
+  .tools {
+    margin-top: auto;
+    padding-top: 6px;
+    font-size: 7pt;
+    font-weight: 700;
+    color: #0f4c5c;
+    border-top: 1px dashed #cbd5e1;
+  }
+
+  .bottom-bar {
+    background: #f1f5f9;
+    border-top: 2px solid #0f4c5c;
+    padding: 11px 20px;
+    display: grid;
+    grid-template-columns: 1.15fr 2.85fr;
+    gap: 16px;
+    align-items: center;
+  }
+  .kpi-box {
+    background: #0b2538;
+    color: #ffffff;
+    border-radius: 8px;
+    padding: 10px 13px;
+  }
+  .kpi-box .k-tag { font-size: 7pt; text-transform: uppercase; color: #38bdf8; font-weight: 700; }
+  .kpi-box .k-name { font-size: 11pt; font-weight: 800; margin: 2px 0; }
+  .kpi-box .k-val { font-size: 13pt; font-weight: 800; color: #fbbf24; }
+  .args-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+  .arg {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-left: 3px solid #0284c7;
+    border-radius: 6px;
+    padding: 6px 8px;
+    font-size: 7.5pt;
+    line-height: 1.3;
+  }
+  .arg strong { display: block; color: #0f4c5c; margin-bottom: 2px; font-size: 7.7pt; }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="header">
+    <div>
+      <h1>Línea de Tiempo del Proyecto QuickTrack — De NoSQL a Inteligencia de Negocios</h1>
+      <div class="sub">Duoc UC · BDY0101 Bases de Datos No Relacionales · EFT (17/12/2026) · Docente: Germán Barrientos Tereucán</div>
+    </div>
+    <div class="student-pill">
+      <div class="name">Martín Papic</div>
+      <div class="role">Foco: Arquitectura NoSQL · Auditoría RICE · ETL &amp; Automatización</div>
+    </div>
+  </div>
+
+  <div class="timeline-area">
+    <div class="track">
+      <div class="step mine">
+        <div class="dot">1</div>
+        <div class="card">
+          <span class="tag">Mi foco · IE1–IE2</span>
+          <h3>Contextualización y Fundamento NoSQL</h3>
+          <ul>
+            <li>Caso QuickTrack: logística express con 5 colecciones JSON y rastreo anidado.</li>
+            <li>Justificación frente a SQL: 4 ventajas/limitaciones y 4 cargas de trabajo reales.</li>
+            <li>3 ejes de negocio: táctico, financiero y operacional.</li>
+          </ul>
+          <div class="tools">NoSQL · Documental · RICE</div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="dot">2</div>
+        <div class="card">
+          <span class="tag">Equipo · IE3</span>
+          <h3>Despliegue MongoDB Atlas</h3>
+          <ul>
+            <li>Clúster M0 (AWS São Paulo, Replica Set 3 nodos, MongoDB 8.0).</li>
+            <li>Ingesta de 500 docs y normalización <code>cli_99 → 99</code>.</li>
+            <li>RBAC, TLS (<code>certifi</code>) y 3 índices estratégicos.</li>
+          </ul>
+          <div class="tools">MongoDB Atlas · PyMongo</div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="dot">3</div>
+        <div class="card">
+          <span class="tag">Equipo · IE4–IE6</span>
+          <h3>Consultas, CRUD y API REST</h3>
+          <ul>
+            <li>Optimización <code>IXSCAN</code> (27 vs 100 docs) y −78 % bytes.</li>
+            <li>CRUD atómico (<code>$set</code> / <code>$push</code>) y borrado en cascada.</li>
+            <li>FastAPI + Swagger UI (12/12 tests OK) + Azure Data Factory.</li>
+          </ul>
+          <div class="tools">FastAPI · Pydantic · ADF</div>
+        </div>
+      </div>
+
+      <div class="step mine">
+        <div class="dot">4</div>
+        <div class="card">
+          <span class="tag">Mi foco · IE7–IE8</span>
+          <h3>Auditoría RICE y ETL Analítico</h3>
+          <ul>
+            <li><code>rice_audit.py</code>: evaluación empírica de 19 atributos (descarte PII: correo/nombre).</li>
+            <li><code>etl_analitica.py</code>: cruces <code>$lookup</code> y <code>$unwind</code> de <code>historial[]</code>.</li>
+            <li>Tipado ISO-8601, <code>float64</code> y flags de calidad.</li>
+          </ul>
+          <div class="tools">Python · Pandas · $unwind</div>
+        </div>
+      </div>
+
+      <div class="step mine">
+        <div class="dot">5</div>
+        <div class="card">
+          <span class="tag">Mi foco · IE9–IE11</span>
+          <h3>Modelo Estrella y Automatización</h3>
+          <ul>
+            <li>6 tablas planas y <code>dim_fecha</code> / <code>fact_ordenes</code> validadas al 100 %.</li>
+            <li><code>refresh_pipeline.py</code> y GitHub Actions (cron automatizado).</li>
+            <li>Integración directa Atlas → Power BI (4 atributos técnicos).</li>
+          </ul>
+          <div class="tools">Power Query · GitHub Actions</div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="dot">6</div>
+        <div class="card">
+          <span class="tag">Equipo · IE12–IE15</span>
+          <h3>Dashboard Power BI y Decisiones</h3>
+          <ul>
+            <li><code>mongoBD_ev2.pbip</code>: 4 páginas y 17 medidas DAX.</li>
+            <li>Refresco en vivo Swagger → Atlas → Power BI.</li>
+            <li>Insights: Centro 47,1 % cancelación y 82 % desfase estados.</li>
+          </ul>
+          <div class="tools">Power BI · DAX · TMDL</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-bar">
+    <div class="kpi-box">
+      <div class="k-tag">KPI Seleccionado (IE15 — 10 %)</div>
+      <div class="k-name">Ingresos Totales &amp; Ticket Promedio</div>
+      <div class="k-val">$10.939.613 · $109.396</div>
+    </div>
+    <div class="args-grid">
+      <div class="arg"><strong>1. Concentración Zonal</strong>Poniente lidera con $2.751.194 (25,15 %), guiando dónde proteger la flota rentable.</div>
+      <div class="arg"><strong>2. Estacionalidad</strong>Detecta picos como 2023-T2 ($1.581.181; 14 órdenes) para planificar capacidad.</div>
+      <div class="arg"><strong>3. Mix Medio de Pago</strong>Transferencia domina Norte (50,4 %) y Efectivo Sur (53,7 %); clave para pasarelas.</div>
+      <div class="arg"><strong>4. Riesgo Financiero</strong>Transferencia tiene 31,2 % de cancelación: validar abono previo protege ingresos.</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
