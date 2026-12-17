@@ -172,8 +172,10 @@
     font-size: 14pt;
     border-bottom: 2.2px solid #0f4c5c;
     padding-bottom: 4px;
-    margin: 18px 0 10px 0;
+    margin: 0 0 10px 0;
     color: #0f4c5c;
+    page-break-before: always;
+    break-before: page;
   }
   h3 {
     font-size: 11pt;
@@ -425,8 +427,8 @@
       <strong>Germán Barrientos Tereucán</strong>
     </div>
     <div class="item">
-      <span>Asignatura y Sección</span>
-      <strong>BDY0101 — Bases de Datos No Relacionales · <span class="pending-tag">[Completar Sección]</span></strong>
+      <span>Asignatura</span>
+      <strong>BDY0101 — Bases de Datos No Relacionales</strong>
     </div>
     <div class="item">
       <span>Fecha de Entrega</span>
@@ -602,7 +604,6 @@
 </table>
 
 <!-- ==================== SECCIÓN 2 ==================== -->
-<div class="page-break"></div>
 <h2 id="sec2">2. Descripción de la Necesidad Cubierta con el Proyecto <span class="ie-badge">IE1 · IE2 · IE3 · IE4</span></h2>
 <p>
   Aunque QuickTrack captura ágilmente sus eventos diarios en formato JSON, sus registros están repartidos en cinco colecciones
@@ -745,7 +746,6 @@ eventos_seguimiento = pd.DataFrame(db.seguimiento.aggregate([
 </p>
 
 <!-- ==================== SECCIÓN 4 ==================== -->
-<div class="page-break"></div>
 <h2 id="sec4">4. Transformación de Datos y Modelado Analítico <span class="ie-badge">IE8 · IE9 · IE10 · IE11</span></h2>
 
 <h3 id="sec4-1">4.1 Elección y Justificación de Atributos — Auditoría Empírica RICE</h3>
@@ -845,7 +845,6 @@ eventos_seguimiento = pd.DataFrame(db.seguimiento.aggregate([
 </table>
 
 <!-- ==================== SECCIÓN 5 ==================== -->
-<div class="page-break"></div>
 <h2 id="sec5">5. Diseño del Dashboard en Power BI <span class="ie-badge">IE9 · IE12 · IE13 · IE14</span></h2>
 
 <h3 id="sec5-1">5.1 Justificación de Power BI como Herramienta de Visualización <span class="ie-badge">IE9</span></h3>
@@ -917,7 +916,6 @@ eventos_seguimiento = pd.DataFrame(db.seguimiento.aggregate([
 </ul>
 
 <!-- ==================== SECCIÓN 6 ==================== -->
-<div class="page-break"></div>
 <h2 id="sec6">6. Diagrama de Arquitectura del Flujo de Datos <span class="ie-badge">IE3 · IE6 · IE7 · IE9 · IE10 · IE11</span></h2>
 <p>
   El siguiente diagrama representa las cinco capas del flujo de datos de punta a punta de QuickTrack, destacando explícitamente las
