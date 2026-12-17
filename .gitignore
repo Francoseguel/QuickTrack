@@ -1,5 +1,7 @@
 # Variables de entorno y credenciales (CRÍTICO)
 .env
+.env.*
+!.env.example
 
 # Entorno virtual
 venv/
@@ -9,10 +11,21 @@ env/
 # Caché de Python
 __pycache__/
 *.pyc
+*.pyo
+*.pyd
+
+# Logs y temporales
+*.log
+.pytest_cache/
 
 # Configuración de editor / IDE
 .vscode/
 .idea/
+
 # Power BI (archivos locales del .pbip)
 **/.pbi/localSettings.json
 **/.pbi/cache.abf
+
+# Archivos de sistema
+.DS_Store
+Thumbs.db
