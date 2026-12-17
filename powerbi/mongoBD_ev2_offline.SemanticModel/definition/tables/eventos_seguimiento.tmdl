@@ -1,0 +1,49 @@
+table eventos_seguimiento
+	lineageTag: 6efb28fa-10e4-4821-ae19-2c0ab408cc06
+
+	column orden_id
+		dataType: string
+		lineageTag: 211f8e78-d333-4736-8fa5-24cbcd1b4093
+		summarizeBy: none
+		sourceColumn: orden_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column paso
+		dataType: int64
+		formatString: 0
+		lineageTag: 771ae939-1b5b-4bfa-a661-d353c063480e
+		summarizeBy: none
+		sourceColumn: paso
+
+		annotation SummarizationSetBy = Automatic
+
+	column estado
+		dataType: string
+		lineageTag: 02d86361-12c5-45c7-bfe7-de11e3188452
+		summarizeBy: none
+		sourceColumn: estado
+
+		annotation SummarizationSetBy = Automatic
+
+	column fecha
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 035b5abf-c062-40f0-8225-0a9be9597487
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation SummarizationSetBy = Automatic
+
+	partition eventos_seguimiento = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(RutaProyecto & "\powerbi\csv\eventos_seguimiento.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    eventos_seguimiento1 = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(eventos_seguimiento1,{{"paso", Int64.Type}, {"fecha", type datetime}}, "en-US")
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_ResultType = Table
+

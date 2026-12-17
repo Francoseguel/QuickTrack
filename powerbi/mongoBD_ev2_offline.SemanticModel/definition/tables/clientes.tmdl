@@ -1,0 +1,49 @@
+table clientes
+	lineageTag: b13cfc0f-a783-46a0-a785-3a651b9fe6fc
+
+	column nombre
+		dataType: string
+		lineageTag: 28ebb91e-bd64-48f4-aa3b-45ade27a6ce7
+		summarizeBy: none
+		sourceColumn: nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	column pais
+		dataType: string
+		lineageTag: 5cc3c95e-6b4d-48d7-b4ac-a5c64256b41a
+		summarizeBy: none
+		sourceColumn: pais
+
+		annotation SummarizationSetBy = Automatic
+
+	column fecha_registro
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 14310b8c-3b64-4f91-8ffe-d3ae4b10ab52
+		summarizeBy: none
+		sourceColumn: fecha_registro
+
+		annotation SummarizationSetBy = Automatic
+
+	column cliente_num_id
+		dataType: int64
+		formatString: 0
+		lineageTag: bad11756-c781-4489-a2a6-727416a68f26
+		summarizeBy: none
+		sourceColumn: cliente_num_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition clientes = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(RutaProyecto & "\powerbi\csv\clientes.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    clientes1 = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(clientes1,{{"fecha_registro", type datetime}, {"cliente_num_id", Int64.Type}}, "en-US")
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_ResultType = Table
+

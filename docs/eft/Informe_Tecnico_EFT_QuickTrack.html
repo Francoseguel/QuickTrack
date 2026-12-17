@@ -460,7 +460,7 @@
     <li class="sub"><a href="#sec4-3">4.3 Agregaciones, Modelo Tabular y Cálculos DAX (IE11)</a><span>4.3</span></li>
     <li><a href="#sec5">5. Diseño del Dashboard en Power BI (IE9, IE12, IE13, IE14)</a><span>Sección 5</span></li>
     <li class="sub"><a href="#sec5-1">5.1 Justificación de Power BI como Herramienta de Visualización (IE9)</a><span>5.1</span></li>
-    <li class="sub"><a href="#sec5-2">5.2 Estructura de las 4 Páginas, KPIs Clave y Espacios de Captura (IE12)</a><span>5.2</span></li>
+    <li class="sub"><a href="#sec5-2">5.2 Estructura de las 4 Páginas, KPIs Clave y Capturas Reales (IE12)</a><span>5.2</span></li>
     <li class="sub"><a href="#sec5-3">5.3 Justificación Analítica del 100 % de las Visualizaciones (IE13)</a><span>5.3</span></li>
     <li class="sub"><a href="#sec5-4">5.4 Reportes Automatizados y Actualización en Tiempo Real (IE14)</a><span>5.4</span></li>
     <li><a href="#sec6">6. Diagrama de Arquitectura del Flujo de Datos (IE3, IE6, IE7, IE9–IE11)</a><span>Sección 6</span></li>
@@ -860,30 +860,29 @@ eventos_seguimiento = pd.DataFrame(db.seguimiento.aggregate([
   <li><strong>Interactividad visual y actualización dinámica/automatizada:</strong> Incorpora segmentadores sincronizados (zona, año, estado, medio de pago), formato condicional de alertas y refresco en vivo mediante el botón <em>Actualizar</em> o publicación programada en Power BI Service.</li>
 </ol>
 
-<h3 id="sec5-2">5.2 Estructura del Dashboard (4 Páginas) y Espacios de Captura <span class="ie-badge">IE12</span></h3>
+<h3 id="sec5-2">5.2 Estructura del Dashboard (4 Páginas) y Capturas Reales <span class="ie-badge">IE12</span></h3>
 <p>
   El tablero real (<code>powerbi/mongoBD_ev2.pbip</code>) aplica jerarquía visual en <strong>4 páginas temáticas</strong> con tema corporativo
   propio (<code>powerbi/tema_quicktrack.json</code>), tarjetas KPI en la banda superior, gráficos analíticos en el cuerpo y segmentadores interactivos.
 </p>
 
-<div class="pbi-placeholder">
-  <div class="ph-title">[INSERTAR CAPTURA 1 — Página 1: Resumen Ejecutivo (Power BI Desktop)]</div>
-  <p class="ph-desc">Abrir <code>powerbi/mongoBD_ev2.pbip</code> → Página 1 (Tarjetas: Total órdenes 100, Ingresos $10.939.613, Tasa entrega 27,0 %, Tasa cancelación 23,0 %, Puntaje 3,07 + Barras por zona y evolución mensual).</p>
-</div>
-
-<div class="pbi-placeholder">
-  <div class="ph-title">[INSERTAR CAPTURA 2 — Página 2: Zonas y Rutas (Power BI Desktop)]</div>
-  <p class="ph-desc">Barras de Tasa de cancelación por zona (Centro 47,1 % liderando), Matriz de zonas con formato condicional, Cancelación por ciudad destino y Gráfico de dispersión (Distancia km vs. Cancelación).</p>
-</div>
-
-<div class="pbi-placeholder">
-  <div class="ph-title">[INSERTAR CAPTURA 3 — Página 3: Satisfacción del Cliente (Power BI Desktop)]</div>
-  <p class="ph-desc">Tarjetas (Puntaje 3,07, % Satisfechos 45,0 %, % Críticas 37,0 %), Distribución de puntajes 1–5, Barras de comentarios y Comparativa de Puntaje vs. % Reclamos por retraso por zona.</p>
-</div>
-
-<div class="pbi-placeholder">
-  <div class="ph-title">[INSERTAR CAPTURA 4 — Página 4: Cumplimiento y Calidad de Datos (Power BI Desktop)]</div>
-  <p class="ph-desc">Embudo de eventos de seguimiento (100 → 100 → 69 → 33), Tarjetas (6,0 días entrega, 18,0 % coherencia, 82 inconsistentes), Columnas apiladas de estado vs. seguimiento y Cancelación por medio de pago.</p>
+<div class="ev-grid">
+  <div class="figure">
+    <img src="../evidencias/pbi_pag1_resumen.png" alt="Power BI Página 1 — Resumen Ejecutivo" style="max-height:74mm;">
+    <div class="caption">Figura 6. Página 1 — Resumen Ejecutivo (100 órdenes, $10.939.613 ingresos, tasa entrega/cancelación y visión general).</div>
+  </div>
+  <div class="figure">
+    <img src="../evidencias/pbi_pag2_zonas.png" alt="Power BI Página 2 — Zonas y Rutas" style="max-height:74mm;">
+    <div class="caption">Figura 7. Página 2 — Zonas y Rutas (Centro 47,1 % cancelación, matriz condicional, destinos críticos y dispersión km vs. cancelación).</div>
+  </div>
+  <div class="figure">
+    <img src="../evidencias/pbi_pag3_satisfaccion.png" alt="Power BI Página 3 — Satisfacción del Cliente" style="max-height:74mm;">
+    <div class="caption">Figura 8. Página 3 — Satisfacción del Cliente (Puntaje 3,07/5, 45 % satisfechos, 37 % críticas ≤ 2, distribución y comentarios).</div>
+  </div>
+  <div class="figure">
+    <img src="../evidencias/pbi_pag4_cumplimiento.png" alt="Power BI Página 4 — Cumplimiento y Calidad de Datos" style="max-height:74mm;">
+    <div class="caption">Figura 9. Página 4 — Cumplimiento y Calidad de Datos (Embudo 100→100→69→33, 6,0 días, 18 % coherencia y cancelación por pago).</div>
+  </div>
 </div>
 
 <h3 id="sec5-3">5.3 Justificación Analítica del 100 % de las Visualizaciones <span class="ie-badge">IE13</span></h3>
@@ -1013,7 +1012,7 @@ eventos_seguimiento = pd.DataFrame(db.seguimiento.aggregate([
     <text x="410" y="224" fill="#0369a1" font-size="8.8" font-weight="700" text-anchor="middle">CAPA DE RESPALDO CLOUD Y AUTOMATIZACIÓN</text>
     <text x="410" y="240" fill="#0f172a" font-size="8.2" text-anchor="middle">Azure Cosmos DB → Azure Data Factory (pl_cosmos_a_datalake_quicktrack, filtro _rid/_ts) → Azure Blob Storage  |  GitHub Actions (refresh_analytics.yml)</text>
   </svg>
-  <div class="caption">Figura 6. Diagrama de arquitectura del flujo de datos completo de QuickTrack (versión complementaria en docs/diagramas/arquitectura_flujo_datos.png).</div>
+  <div class="caption">Figura 10. Diagrama de arquitectura del flujo de datos completo de QuickTrack (versión complementaria en docs/diagramas/arquitectura_flujo_datos.png).</div>
 </div>
 
 <!-- ==================== SECCIÓN 7 ==================== -->

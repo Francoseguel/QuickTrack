@@ -1,0 +1,56 @@
+table rutas
+	lineageTag: 0c2796bf-a948-4100-9e27-0d256c89e81a
+
+	column zona
+		dataType: string
+		lineageTag: 805fa906-149e-436f-9c8c-669b16f4c3cd
+		summarizeBy: none
+		sourceColumn: zona
+
+		annotation SummarizationSetBy = Automatic
+
+	column ciudad_origen
+		dataType: string
+		lineageTag: 2cc5628c-dad7-44bd-a48d-bd6466702ef3
+		summarizeBy: none
+		sourceColumn: ciudad_origen
+
+		annotation SummarizationSetBy = Automatic
+
+	column ciudad_destino
+		dataType: string
+		lineageTag: 1287cd82-0638-47a7-bf87-224f25783fd6
+		summarizeBy: none
+		sourceColumn: ciudad_destino
+
+		annotation SummarizationSetBy = Automatic
+
+	column distancia_km
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 1370a37b-2c89-4ba5-8e4d-ca2c0b4ba5cb
+		summarizeBy: none
+		sourceColumn: distancia_km
+
+		annotation SummarizationSetBy = Automatic
+
+	column ruta_id
+		dataType: string
+		lineageTag: 053ea52c-1d32-4d61-83a1-97e173a16e81
+		summarizeBy: none
+		sourceColumn: ruta_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition rutas = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(RutaProyecto & "\powerbi\csv\rutas.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    rutas1 = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(rutas1,{{"distancia_km", type number}}, "en-US")
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_ResultType = Table
+

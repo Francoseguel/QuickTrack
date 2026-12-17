@@ -1,0 +1,58 @@
+table valoraciones
+	lineageTag: 47ba7cfc-c748-4b8a-928e-f4bd8bac76ee
+
+	column orden_id
+		dataType: string
+		lineageTag: 80d56971-c251-4ac6-a7ea-23e0814b0834
+		summarizeBy: none
+		sourceColumn: orden_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column puntaje
+		dataType: int64
+		formatString: 0
+		lineageTag: d1b75d86-1499-4280-8538-11a7f1c29518
+		summarizeBy: sum
+		sourceColumn: puntaje
+
+		annotation SummarizationSetBy = Automatic
+
+	column comentario
+		dataType: string
+		lineageTag: d2d356ab-6e91-4601-a4ee-072b787455d0
+		summarizeBy: none
+		sourceColumn: comentario
+
+		annotation SummarizationSetBy = Automatic
+
+	column critica
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 015267d1-4bc2-42fc-92f1-7926331c39a7
+		summarizeBy: none
+		sourceColumn: critica
+
+		annotation SummarizationSetBy = Automatic
+
+	column con_retraso
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 9745f4c9-4134-488d-8783-8c9ba83b884c
+		summarizeBy: none
+		sourceColumn: con_retraso
+
+		annotation SummarizationSetBy = Automatic
+
+	partition valoraciones = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(RutaProyecto & "\powerbi\csv\valoraciones.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    valoraciones1 = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(valoraciones1,{{"orden_id", type text}, {"puntaje", Int64.Type}, {"comentario", type text}, {"critica", type logical}, {"con_retraso", type logical}}, "en-US")
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_ResultType = Table
+

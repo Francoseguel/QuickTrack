@@ -1,0 +1,5 @@
+expression RutaProyecto = "C:\Users\mapap\Desktop\sexto semestre\BD NR\EFT\RepoEA3\QuickTrack" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: df0475e0-2e07-40c7-979d-8a0d437307d1
+
+	annotation PBI_ResultType = Text
+
